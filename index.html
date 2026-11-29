@@ -1,816 +1,1251 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>永沢家 韓国・ソウル＆水原 年末年始旅のしおり（2026–2027）</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
-    body { 
-      font-family: 'Noto Sans JP', sans-serif;
-      background-color: #f8fafc;
-    }
-    .scrollbar-none::-webkit-scrollbar {
-      display: none;
-    }
-    .scrollbar-none {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韓国・ソウル＆水原 年末年始旅のしおり ❄️</title>
+<style>
+  :root {
+    --bg-page: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-subtle: #f1f5f9;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-light: #e2e8f0;
+    --blue-primary: #2563eb;
+    --blue-light: #eff6ff;
+    --purple-primary: #7c3aed;
+    --purple-light: #f5f3ff;
+    --teal-primary: #0d9488;
+    --teal-light: #f0fdfa;
+    --orange-primary: #ea580c;
+    --orange-light: #fff7ed;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --green-primary: #16a34a;
+    --green-light: #f0fdf4;
+    --red-soft: #fef2f2;
+    --red-border: #fecaca;
+    --shadow-card: 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-container {
+    max-width: 680px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background-color: #ffffff;
+    box-shadow: 0 0 24px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  .hero-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    color: #ffffff;
+    padding: 24px 20px 24px;
+  }
+
+  .hero-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+
+  .hero-pill {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .hero-title {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+
+  .hero-subtitle {
+    font-size: 13px;
+    color: #dbeafe;
+    margin-bottom: 18px;
+  }
+
+  .flight-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .flight-box {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+
+  .flight-label {
+    font-size: 11px;
+    color: #bfdbfe;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .flight-route {
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .plane-icon {
+    display: inline-block;
+    font-size: 15px;
+    transform: rotate(0deg); /* 機首を右向きに統一 */
+  }
+
+  /* Navigation Tabs */
+  .tab-bar {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-light);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    scrollbar-width: none;
+  }
+
+  .tab-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--border-light);
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .tab-btn.active {
+    background: var(--blue-primary);
+    color: #ffffff;
+    border-color: var(--blue-primary);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+  }
+
+  /* Content Area */
+  .content-area {
+    padding: 18px;
+    flex: 1;
+    background-color: #ffffff;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  /* Cards (白基調) */
+  .info-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+
+  .tag-blue { background: var(--blue-light); color: var(--blue-primary); }
+  .tag-purple { background: var(--purple-light); color: var(--purple-primary); }
+  .tag-teal { background: var(--teal-light); color: var(--teal-primary); }
+  .tag-orange { background: var(--orange-light); color: var(--orange-primary); }
+  .tag-green { background: var(--green-light); color: var(--green-primary); }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+    color: #475569;
+  }
+
+  .section-heading {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 22px 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-main);
+  }
+
+  .section-badge {
+    font-size: 11px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    padding: 2px 10px;
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Route Chips */
+  .route-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .route-chip {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+
+  .route-arrow {
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* MyMap Container */
+  .mymap-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .mymap-frame-wrap {
+    position: relative;
+    width: 100%;
+    padding-bottom: 65%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    background: var(--bg-subtle);
+    margin-top: 10px;
+  }
+
+  .mymap-frame-wrap iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* Day Banner */
+  .day-banner {
+    border-radius: 14px;
+    padding: 16px 18px;
+    color: #ffffff;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  .banner-day1 { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+  .banner-day2 { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+  .banner-day3 { background: linear-gradient(135deg, #0d9488, #0f766e); }
+  .banner-day4 { background: linear-gradient(135deg, #ea580c, #c2410c); }
+  .banner-day5 { background: linear-gradient(135deg, #16a34a, #15803d); }
+
+  .day-banner-label {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.9;
+    margin-bottom: 2px;
+  }
+
+  .day-banner-title {
+    font-size: 16.5px;
+    font-weight: 800;
+  }
+
+  .day-banner-icon {
+    font-size: 24px;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 26px;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: #e2e8f0;
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -24px;
+    top: 14px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid var(--blue-primary);
+  }
+
+  .tl-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .tl-card.highlight-green {
+    border-color: #86efac;
+    background: #f0fdf4;
+  }
+
+  .tl-card.highlight-amber {
+    border-color: var(--amber-border);
+    background: var(--amber-soft);
+  }
+
+  .tl-card.highlight-purple {
+    border-color: #ddd6fe;
+    background: #f5f3ff;
+  }
+
+  .tl-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  .tl-time {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--blue-primary);
+  }
+
+  .tl-place-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .tl-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #16a34a;
+    color: #ffffff;
+  }
+
+  .tl-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    color: var(--text-main);
+  }
+
+  .tl-desc {
+    font-size: 13px;
+    color: #475569;
+  }
+
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue-primary);
+    text-decoration: none;
+  }
+
+  .map-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Checklist & Memo */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background: var(--bg-subtle);
+    font-size: 13px;
+  }
+
+  .check-item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--blue-primary);
+    cursor: pointer;
+  }
+
+  .memo-textarea {
+    width: 100%;
+    min-height: 100px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    resize: vertical;
+  }
+
+  .advice-box {
+    background: var(--blue-light);
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #1e3a8a;
+  }
+
+  .emergency-box {
+    background: var(--red-soft);
+    border: 1px solid var(--red-border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #991b1b;
+  }
+
+  /* Map Disclaimer at bottom of Overview */
+  .map-disclaimer {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    color: #78350f;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12px;
+    margin-top: 20px;
+  }
+
+  .site-footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-light);
+    background: #ffffff;
+  }
+</style>
 </head>
-<body class="text-slate-800 min-h-screen pb-16 antialiased">
+<body>
+<div class="app-container" id="swipeContainer">
+  <!-- Header -->
+  <header class="hero-header">
+    <div class="hero-meta-row">
+      <span class="hero-pill">👨‍👩‍👧‍👦 永沢家 4人家族旅行</span>
+      <span class="hero-pill">📅 2026.12.30 Wed - 2027.01.03 Sun</span>
+    </div>
+    <h1 class="hero-title">韓国・ソウル＆水原 年末年始旅のしおり ❄️</h1>
+    <p class="hero-subtitle">山形〜仙台(SDJ) ✈️ 仁川(ICN) → 新村・聖水・鍾路3街・水原・雲西を巡る4泊5日プレミアムツアー</p>
 
-  <!-- ヘッダーエリア (紺色グラデーション) -->
-  <header class="bg-gradient-to-r from-blue-950 via-indigo-900 to-slate-900 text-white pt-8 pb-6 px-4 shadow-xl">
-    <div class="max-w-2xl mx-auto space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="inline-flex items-center gap-1.5 bg-blue-500/20 text-blue-200 text-xs px-3 py-1 rounded-full border border-blue-400/30 font-semibold">
-          <i data-lucide="users" class="w-3.5 h-3.5"></i> 永沢家 4人家族旅行
-        </span>
-        <span class="text-xs font-mono text-slate-300 bg-slate-900/80 px-3 py-1 rounded-md border border-slate-700/80 flex items-center gap-1.5">
-          <i data-lucide="calendar" class="w-3.5 h-3.5 text-blue-400"></i> 2026.12.30 Wed - 2027.01.03 Sun
-        </span>
-      </div>
-      
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-2">
-          韓国・ソウル＆水原 年末年始旅のしおり
-          <span class="text-xl">❄️ KR</span>
-        </h1>
-        <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
-          山形 〜 仙台(SDJ) ✈️ 仁川(ICN) ➔ 新村・鍾路・水原・雲西を巡る4泊5日プレミアム年越しツアー
-        </p>
-      </div>
-
-      <!-- フライト概要カード -->
-      <div class="grid grid-cols-2 gap-3 pt-1">
-        <div class="bg-slate-900/70 border border-slate-700/70 rounded-xl p-3 text-xs flex items-center justify-between shadow-inner">
-          <div>
-            <div class="text-blue-300 font-bold flex items-center gap-1">
-              <i data-lucide="plane-takeoff" class="w-3.5 h-3.5"></i> 往路 (12/30)
-            </div>
-            <div class="text-sm font-extrabold text-white mt-0.5">SDJ 12:45 ➔ ICN 15:20</div>
-            <div class="text-slate-400 text-[11px] mt-0.5">アシアナ航空 OZ151</div>
-          </div>
-          <i data-lucide="plane" class="w-5 h-5 text-blue-400 rotate-45 hidden sm:block"></i>
+    <div class="flight-grid">
+      <div class="flight-box">
+        <div class="flight-label">
+          <span>往路 (12/30)</span>
+          <span>アシアナ OZ151</span>
         </div>
-        <div class="bg-slate-900/70 border border-slate-700/70 rounded-xl p-3 text-xs flex items-center justify-between shadow-inner">
-          <div>
-            <div class="text-indigo-300 font-bold flex items-center gap-1">
-              <i data-lucide="plane-landing" class="w-3.5 h-3.5"></i> 復路 (01/03)
-            </div>
-            <div class="text-sm font-extrabold text-white mt-0.5">ICN 09:35 ➔ SDJ 11:45</div>
-            <div class="text-slate-400 text-[11px] mt-0.5">アシアナ航空 OZ152</div>
-          </div>
-          <i data-lucide="plane" class="w-5 h-5 text-indigo-400 -rotate-45 hidden sm:block"></i>
+        <div class="flight-route">
+          <span>SDJ 12:45 → ICN 15:20</span>
+          <span class="plane-icon">✈</span>
+        </div>
+      </div>
+      <div class="flight-box">
+        <div class="flight-label">
+          <span>復路 (01/03)</span>
+          <span>アシアナ OZ152</span>
+        </div>
+        <div class="flight-route">
+          <span>ICN 09:35 → SDJ 11:45</span>
+          <span class="plane-icon">✈</span>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- メインコンテンツ -->
-  <main class="max-w-2xl mx-auto px-4 mt-6 space-y-6">
+  <!-- Tab Navigation -->
+  <nav class="tab-bar" id="tabBar">
+    <button class="tab-btn active" data-tab="overview">📌 概要・ホテル</button>
+    <button class="tab-btn" data-tab="day1">• Day 1 (12/30)</button>
+    <button class="tab-btn" data-tab="day2">• Day 2 (12/31)</button>
+    <button class="tab-btn" data-tab="day3">• Day 3 (01/01)</button>
+    <button class="tab-btn" data-tab="day4">• Day 4 (01/02)</button>
+    <button class="tab-btn" data-tab="day5">• Day 5 (01/03)</button>
+    <button class="tab-btn" data-tab="memo">📝 メモ・準備</button>
+  </nav>
 
-    <!-- 日付切替ナビゲーション -->
-    <div class="flex border-b border-slate-200 overflow-x-auto text-xs sm:text-sm font-bold bg-white rounded-t-xl p-1.5 gap-1.5 scrollbar-none shadow-sm">
-      <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-center bg-blue-600 text-white whitespace-nowrap transition-all shadow-sm flex items-center justify-center gap-1.5">
-        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 概要・ホテル
-      </button>
-      <button onclick="switchTab('day1')" id="tab-day1" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-all">Day 1 (12/30)</button>
-      <button onclick="switchTab('day2')" id="tab-day2" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-all">Day 2 (12/31)</button>
-      <button onclick="switchTab('day3')" id="tab-day3" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-all">Day 3 (01/01)</button>
-      <button onclick="switchTab('day4')" id="tab-day4" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-all">Day 4 (01/02)</button>
-      <button onclick="switchTab('day5')" id="tab-day5" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-all">Day 5 (01/03)</button>
-      <button onclick="switchTab('memo')" id="tab-memo" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-all flex items-center justify-center gap-1.5">
-        <i data-lucide="check-square" class="w-3.5 h-3.5"></i> メモ・準備
-      </button>
-    </div>
-
-    <!-- コンテンツエリア -->
-    <div class="space-y-6">
-      
-      <!-- 概要・ホテル タブ -->
-      <div id="content-overview" class="tab-content space-y-4">
-        
-        <!-- 目的地・日程 -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-2">
-          <div class="flex items-center gap-2 text-blue-600 text-xs font-bold uppercase tracking-wider">
-            <span class="w-7 h-7 rounded-full bg-blue-50 flex items-center justify-center">
-              <i data-lucide="map-pin" class="w-4 h-4"></i>
-            </span>
-            目的地・日程
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 pt-1">韓国（ソウル・水原・雲西）</h3>
-          <p class="text-xs text-slate-500">2026/12/30(水) 〜 2027/01/03(日) 4泊5日</p>
-        </div>
-
-        <!-- 移動・人数 -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-2">
-          <div class="flex items-center gap-2 text-indigo-600 text-xs font-bold uppercase tracking-wider">
-            <span class="w-7 h-7 rounded-full bg-indigo-50 flex items-center justify-center">
-              <i data-lucide="car" class="w-4 h-4"></i>
-            </span>
-            移動・人数
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 pt-1">大人4名（永沢家）</h3>
-          <p class="text-xs text-slate-600 font-medium">
-            山形自宅 🚗 自家用車(プリウス/スーツケース2個) ➔ 仙台空港(SDJ) ✈️ 仁川(ICN)
-          </p>
-        </div>
-
-        <!-- 旅のポイント -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-2">
-          <div class="flex items-center gap-2 text-amber-600 text-xs font-bold uppercase tracking-wider">
-            <span class="w-7 h-7 rounded-full bg-amber-50 flex items-center justify-center">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
-            </span>
-            旅のポイント
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 pt-1">年末年始 ＆ グルメ ＆ 水原</h3>
-          <p class="text-xs text-slate-600">珍味食堂限定限定、サンナクジ、水原カルビ、大型スーパー買い物</p>
-        </div>
-
-        <!-- 宿泊先一覧（3拠点） -->
-        <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-lg space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-            <div class="flex items-center gap-2 text-sky-400 font-bold text-sm">
-              <i data-lucide="building" class="w-4 h-4"></i> 宿泊先一覧（3拠点）
-            </div>
-            <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full">合計4泊</span>
-          </div>
-
-          <div class="space-y-3 text-xs sm:text-sm">
-            <!-- ホテル 1 -->
-            <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/80 space-y-1">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-sky-300 bg-sky-950 px-2 py-0.5 rounded border border-sky-800">12/30 - 01/01 (2泊)</span>
-                <span class="text-[11px] text-slate-400">新村 (Sinchon)</span>
-              </div>
-              <div class="font-bold text-base text-white pt-1">
-                <a href="https://www.google.com/maps/search/?api=1&query=Brown+Suites+Sinchon+Central+Seoul" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline inline-flex items-center gap-1">
-                  Brown Suites Hotel Sinchon Central <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
-              </div>
-              <p class="text-xs text-slate-400">新村エリア。広々レジデンスで大晦日の珍味食堂・丸ご飯に最適</p>
-            </div>
-
-            <!-- ホテル 2 -->
-            <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/80 space-y-1">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-emerald-300 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">01/01 - 01/02 (1泊)</span>
-                <span class="text-[11px] text-slate-400">鍾路3街 (Jongno 3-ga)</span>
-              </div>
-              <div class="font-bold text-base text-white pt-1">
-                <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Venue+G+Seoul" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline inline-flex items-center gap-1">
-                  Hotel Venue G Seoul <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
-              </div>
-              <p class="text-xs text-slate-400">清渓川沿い。清渓川・鍾路（広蔵市場サンナクジ）＆水原アクセス抜群</p>
-            </div>
-
-            <!-- ホテル 3 -->
-            <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/80 space-y-1">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-indigo-300 bg-indigo-950 px-2 py-0.5 rounded border border-indigo-800">01/02 - 01/03 (1泊)</span>
-                <span class="text-[11px] text-slate-400">雲西駅前 (Unseo)</span>
-              </div>
-              <div class="font-bold text-base text-white pt-1">
-                <a href="https://www.google.com/maps/search/?api=1&query=Golden+Tulip+Incheon+Airport+Hotel+Suites" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline inline-flex items-center gap-1">
-                  Golden Tulip Incheon Airport Hotel & Suites <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
-              </div>
-              <p class="text-xs text-slate-400">雲西駅直結。最終日の大型スーパーでお土産爆買い＆無駄なし移動</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 全体行程ルートマップ -->
-        <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-lg space-y-3">
-          <div class="flex items-center gap-2 text-indigo-400 font-bold text-sm border-b border-slate-800 pb-2">
-            <i data-lucide="map" class="w-4 h-4"></i> 全体行程ルートマップ
-          </div>
-          <div class="flex flex-wrap gap-2 text-xs font-medium pt-1">
-            <span class="bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">山形市</span>
-            <span class="text-slate-500 py-1.5">➔</span>
-            <span class="bg-blue-950 text-blue-300 px-3 py-1.5 rounded-lg border border-blue-800">仙台空港</span>
-            <span class="text-slate-500 py-1.5">➔</span>
-            <span class="bg-indigo-950 text-indigo-300 px-3 py-1.5 rounded-lg border border-indigo-800">仁川空港</span>
-            <span class="text-slate-500 py-1.5">➔</span>
-            <span class="bg-sky-950 text-sky-300 px-3 py-1.5 rounded-lg border border-sky-800">新村(ソウル)</span>
-            <span class="text-slate-500 py-1.5">➔</span>
-            <span class="bg-rose-950 text-rose-300 px-3 py-1.5 rounded-lg border border-rose-800">水原(スウォン)日帰り</span>
-            <span class="text-slate-500 py-1.5">➔</span>
-            <span class="bg-amber-950 text-amber-300 px-3 py-1.5 rounded-lg border border-amber-800">鍾路3街</span>
-            <span class="text-slate-500 py-1.5">➔</span>
-            <span class="bg-emerald-950 text-emerald-300 px-3 py-1.5 rounded-lg border border-emerald-800">雲西(仁川)</span>
-          </div>
-        </div>
-
-        <!-- Googleマップ利用に関する注意書き（一番下に移動） -->
-        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 flex gap-3 items-start shadow-sm mt-6">
-          <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-          <div>
-            <span class="font-bold text-amber-900 block text-sm mb-0.5">💡 Googleマップご利用上の注意</span>
-            韓国国内の法的制限のため、Googleマップの徒歩・車ナビ案内は正常に動作しません。本しおりの検索リンクは**「位置確認・口コミ・写真参照用」**としてご利用いただき、現地での経路案内はNaver Mapアプリ等をご活用ください。
-          </div>
-        </div>
-
+  <!-- Main Content -->
+  <main class="content-area">
+    <!-- OVERVIEW TAB -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="info-card">
+        <span class="card-tag tag-blue">📍 目的地・日程</span>
+        <div class="card-title">韓国（ソウル・水原・雲西）</div>
+        <div class="card-desc">2026/12/30(水) 〜 2027/01/03(日) 4泊5日</div>
       </div>
 
-      <!-- Day 1 -->
-      <div id="content-day1" class="tab-content hidden space-y-4">
-        <!-- ヘッダーバナー (青) -->
-        <div class="bg-blue-600 text-white rounded-2xl p-4 shadow-md flex items-center justify-between">
-          <div>
-            <span class="bg-blue-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Day 1</span>
-            <h2 class="text-lg font-bold mt-1">12月30日(水) 【山形〜仙台空港〜ソウル・新村へ】</h2>
-          </div>
-          <i data-lucide="plane-takeoff" class="w-7 h-7 text-blue-200 shrink-0"></i>
-        </div>
+      <div class="info-card">
+        <span class="card-tag tag-teal">🚗 移動・人数</span>
+        <div class="card-title">大人4名（永沢家：康弘・照美・娘2名）</div>
+        <div class="card-desc">山形市自宅 🚗 プリウス（スーツケース2個） → 仙台空港(SDJ) ✈️ 仁川(ICN)</div>
+      </div>
 
-        <!-- タイムライン -->
-        <div class="space-y-3 relative before:absolute before:inset-0 before:left-5 before:w-0.5 before:bg-slate-200 pl-2">
-          
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🚗</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">08:30</span>
-                <span class="text-[11px] text-slate-400 font-medium">移動時間: 約90分</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">山形市自宅を自家用車（プリウス）で出発</div>
-              <p class="text-xs text-slate-500">スーツケース2個（親夫婦用1・娘二人用1）積み込み。山形自動車道〜東北自動車道経由。雪道・凍結に十分注意。</p>
-            </div>
-          </div>
+      <div class="info-card">
+        <span class="card-tag tag-orange">✨ 旅のポイント</span>
+        <div class="card-title">年末年始＆グルメ＆聖水＆水原華城</div>
+        <div class="card-desc">真味食堂カンジャンケジャン、聖水洞散策、水原華城・華城行宮、広蔵市場サンナクジ、ロッテマート爆買い</div>
+      </div>
 
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🅿️</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">10:00</span>
-                <span class="text-[11px] text-slate-400 font-medium">仙台空港（SDJ）</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">仙台空港到着 ＆ 駐車場へ入庫</div>
-              <p class="text-xs text-slate-500">空港駐車場または予約済み民間駐車場へお車を入庫。</p>
-            </div>
-          </div>
+      <div class="section-heading">
+        <span>🏨 宿泊先一覧（3拠点）</span>
+        <span class="section-badge">合計 4泊</span>
+      </div>
 
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🎫</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">10:45</span>
-                <span class="text-[11px] text-slate-400 font-medium">国際線ターミナル</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">チェックイン ＆ 保安検査通過</div>
-              <p class="text-xs text-slate-500">搭乗手続き、荷物預け入れ。事前ドコモ等のWi-Fi／eSIMの確認。</p>
-            </div>
-          </div>
+      <div class="info-card">
+        <span class="card-tag tag-blue">12/30 - 01/01（2泊）新村 (Sinchon)</span>
+        <div class="card-title">Brown Suites Hotel Sinchon Central</div>
+        <div class="card-desc">2ベッドルームスイート。広々レジデンスで大晦日の真味食堂・丸ご飯や年越しお部屋宴会に最適。</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Brown+Suites+Hotel+Sinchon+Central+Seoul" target="_blank" rel="noopener">🗺️ Googleマップで開く ↗</a>
+      </div>
 
-          <!-- フライト強調カード -->
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold shrink-0 z-10 text-xs">✈️</span>
-            <div class="bg-blue-50/90 rounded-2xl p-4 shadow-sm border border-blue-200 flex-1 space-y-2">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-xs text-blue-700 bg-blue-100 px-2 py-0.5 rounded">フライト（直行便）</span>
-                <span class="text-xs font-bold text-blue-700">所要: 2時間35分</span>
-              </div>
-              <div class="flex items-center justify-between text-slate-900 font-extrabold text-base">
-                <div>仙台 (SDJ) <span class="text-xs font-normal text-slate-500 block">12:45 発</span></div>
-                <div class="text-blue-500 text-xs">➔</div>
-                <div>仁川 (ICN) <span class="text-xs font-normal text-slate-500 block">15:20 着</span></div>
-              </div>
-              <p class="text-[11px] text-blue-900/80">アシアナ航空 OZ151便 ｜ 機内食サービスあり</p>
-            </div>
-          </div>
+      <div class="info-card">
+        <span class="card-tag tag-purple">01/01 - 01/02（1泊）鍾路3街 (Jongno 3-ga)</span>
+        <div class="card-title">Hotel Venue G Seoul</div>
+        <div class="card-desc">清渓川沿いの好立地。広蔵市場でのサンナクジ＆屋台散策や水原アクセスも抜群。</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hotel+Venue+G+Seoul" target="_blank" rel="noopener">🗺️ Googleマップで開く ↗</a>
+      </div>
 
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🛬</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">15:20</span>
-                <span class="text-[11px] text-slate-400 font-medium">仁川国際空港 T1/T2</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">到着・入国手続き ＆ 通信・交通準備</div>
-              <p class="text-xs text-slate-500">入国審査、SIM/eSIMの有効化設定、手持ちT-moneyカードへのウォンチャージ。</p>
-            </div>
-          </div>
+      <div class="info-card">
+        <span class="card-tag tag-orange">01/02 - 01/03（1泊）雲西駅前 (Unseo)</span>
+        <div class="card-title">Golden Tulip Incheon Airport Hotel &amp; Suites</div>
+        <div class="card-desc">雲西駅直結。最終日の大型スーパー（ロッテマート）でお土産爆買い＆翌朝空港移動に最高。</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Golden+Tulip+Incheon+Airport+Hotel+Suites" target="_blank" rel="noopener">🗺️ Googleマップで開く ↗</a>
+      </div>
 
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🚃</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">16:30</span>
-                <span class="text-[11px] text-slate-400 font-medium">移動</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">新村（シンチョン）へ移動</div>
-              <p class="text-xs text-slate-500">・手段A: 🚌 空港リムジンバス 6002番（乗り換えなし）<br>・手段B: 🚆 AREX（空港鉄道）で弘大入口駅 ➔ タクシーまたは地下鉄で新村へ</p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🔑</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">18:00</span>
-                <span class="text-[11px] text-slate-400 font-medium">チェックイン</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">
-                <a href="https://www.google.com/maps/search/?api=1&query=Brown+Suites+Sinchon+Central+Seoul" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">
-                  Brown Suites Hotel Sinchon Central 入室 ↗
-                </a>
-              </div>
-              <p class="text-xs text-slate-500">2ベッドルームレジデンス。荷物を解いて少しリラックス。</p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🍴</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">19:00</span>
-                <span class="text-[11px] text-slate-400 font-medium">新村・弘大エリア</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">初夜ディナー ＆ 夜の街散策</div>
-              <p class="text-xs text-slate-500">タッカンマリや本場サムギョプサルに舌鼓。学生街の華やかな雰囲気を堪能。</p>
-            </div>
-          </div>
-
+      <div class="section-heading">
+        <span>🗺️ 全体行程ルートマップ</span>
+        <span class="section-badge">4泊5日</span>
+      </div>
+      <div class="info-card">
+        <div class="route-flow">
+          <span class="route-chip">山形市（自宅）</span>
+          <span class="route-arrow">➔</span>
+          <span class="route-chip">仙台空港(SDJ)</span>
+          <span class="route-arrow">➔</span>
+          <span class="route-chip">仁川空港(ICN)</span>
+          <span class="route-arrow">➔</span>
+          <span class="route-chip">新村（2泊）</span>
+          <span class="route-arrow">➔</span>
+          <span class="route-chip">ソウル駅・水原（日帰り）</span>
+          <span class="route-arrow">➔</span>
+          <span class="route-chip">鍾路3街（1泊）</span>
+          <span class="route-arrow">➔</span>
+          <span class="route-chip">雲西（1泊）</span>
         </div>
       </div>
 
-      <!-- Day 2 -->
-      <div id="content-day2" class="tab-content hidden space-y-4">
-        <!-- ヘッダーバナー (紫) -->
-        <div class="bg-indigo-600 text-white rounded-2xl p-4 shadow-md flex items-center justify-between">
-          <div>
-            <span class="bg-indigo-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Day 2</span>
-            <h2 class="text-lg font-bold mt-1">12月31日(木) 【ソウル観光・珍味食堂ケジャン ＆ 大晦日宴会】</h2>
-          </div>
-          <i data-lucide="sparkles" class="w-7 h-7 text-indigo-200 shrink-0"></i>
+      <div class="section-heading">
+        <span>📍 主な訪問予定地マイマップ</span>
+        <span class="section-badge">Google My Maps</span>
+      </div>
+      <div class="mymap-box">
+        <div class="card-desc">
+          作成いただいたマイマップが埋め込まれています。今後マイマップに新しいピンを追加すると、この枠内の地図にも自動で反映されます。
         </div>
-
-        <div class="space-y-3 relative before:absolute before:inset-0 before:left-5 before:w-0.5 before:bg-slate-200 pl-2">
-          
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🛍️</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">09:30</span>
-                <span class="text-[11px] text-slate-400 font-medium">明洞・東大門</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">明洞・東大門散策 ＆ ショッピング</div>
-              <p class="text-xs text-slate-500">コスメ、服飾、冬のソウル街歩き。</p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold shrink-0 z-10 text-xs">☕</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">13:00</span>
-                <span class="text-[11px] text-slate-400 font-medium">カフェ・ホテル</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">カフェタイム ＆ ホテルで夜の準備</div>
-              <p class="text-xs text-slate-500">夕方からの珍味食堂・宴会に向けて温かいカフェで一休み。</p>
-            </div>
-          </div>
-
-          <!-- 予約確定ハイライト -->
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold shrink-0 z-10 text-xs">🦀</span>
-            <div class="bg-emerald-50 rounded-2xl p-4 shadow-sm border border-emerald-300 flex-1 space-y-2">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-xs text-emerald-800 bg-emerald-200 px-2 py-0.5 rounded">ディナー【予約確定】</span>
-                <span class="text-xs font-bold text-emerald-800 bg-emerald-600 text-white px-2 py-0.5 rounded">Visaコンシェルジュ予約</span>
-              </div>
-              <div class="font-extrabold text-base text-slate-900">
-                18:00 「
-                <a href="https://www.google.com/maps/search/?api=1&query=Jinshikdang+Ganjang+Gejang+Seoul" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">
-                  珍味食堂（진미식당）
-                </a>」カンジャンケジャン 🦀
-              </div>
-              <div class="text-xs text-slate-700 space-y-0.5">
-                <p>予約名: Mr. YASUHIRO （大人4名様）</p>
-                <p>住所: ソウル特別市麻浦区麻浦大路186-6 (TEL: 02-3211-4468)</p>
-                <p class="text-emerald-900 font-medium pt-1">ミシュラン掲載・ソウル最高峰のカンジャンケジャン（渡り蟹の醤油漬け）を堪能！</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🛒</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">20:00</span>
-                <span class="text-[11px] text-slate-400 font-medium">スーパー / コンビニ</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">買い出し（チキン・ドリンク・おつまみ）</div>
-              <p class="text-xs text-slate-500">韓国フライドチキン（BHCやKyoChon）やチャミスル・ビールを調達。</p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold shrink-0 z-10 text-xs">🎍</span>
-            <div class="bg-indigo-950 text-white rounded-2xl p-4 shadow-md flex-1 space-y-2 border border-indigo-800">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-xs text-indigo-300">21:00 〜 カウントダウン</span>
-                <span class="text-[11px] text-slate-400">新村ホテルの部屋</span>
-              </div>
-              <div class="font-extrabold text-base text-white">大晦日のお部屋まったり宴会 🥂✨</div>
-              <p class="text-xs text-slate-300">VPN接続 ➔ NHKプラス/NHK総合で「紅白歌合戦」を観ながら家族で乾杯！ソウルのあたたかいお部屋でゆっくり2027年カウントダウンを迎えます。</p>
-            </div>
-          </div>
-
+        <div class="mymap-frame-wrap">
+          <iframe
+            id="customMyMapFrame"
+            src="https://www.google.com/maps/d/embed?mid=1ZTuAiTPw0cNsEhlHyTyI9iA46iFO8Ac"
+            title="韓国旅行 主な訪問予定地マイマップ"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
         </div>
       </div>
 
-      <!-- Day 3 -->
-      <div id="content-day3" class="tab-content hidden space-y-4">
-        <!-- ヘッダーバナー (青緑) -->
-        <div class="bg-teal-600 text-white rounded-2xl p-4 shadow-md flex items-center justify-between">
-          <div>
-            <span class="bg-teal-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Day 3</span>
-            <h2 class="text-lg font-bold mt-1">01月01日(金) 【元日 水原華城日帰り ＆ 広蔵市場サンナクジ】</h2>
+      <!-- Googleマップ注意書き（一番下に移動） -->
+      <div class="map-disclaimer">
+        💡 <strong>Googleマップご利用上の注意：</strong> 韓国国内の法的制限のため、Googleマップの徒歩・車ナビ案内は正常に動作しません。本しおりの検索リンクは「位置確認・口コミ・写真参照用」としてご利用いただき、現地での経路案内はNAVER Mapアプリ等をご活用ください。
+      </div>
+    </section>
+
+    <!-- DAY 1 TAB -->
+    <section class="tab-panel" id="tab-day1">
+      <div class="day-banner banner-day1">
+        <div>
+          <div class="day-banner-label">Day 1</div>
+          <div class="day-banner-title">12月30日(水)【山形自宅〜仙台空港〜ソウル・新村へ】</div>
+        </div>
+        <div class="day-banner-icon">🚗</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time">08:30</span>
+              <span class="tl-place-tag">移動時間: 約90分</span>
+            </div>
+            <div class="tl-title">山形市自宅を自家用車（プリウス）で出発</div>
+            <div class="tl-desc">親夫婦用1個＋娘二人用1個の<strong>スーツケース計2個</strong>をプリウスに積み込み。山形自動車道〜東北自動車道経由。雪道・凍結に十分注意。</div>
           </div>
-          <i data-lucide="castle" class="w-7 h-7 text-teal-200 shrink-0"></i>
         </div>
 
-        <div class="space-y-3 relative before:absolute before:inset-0 before:left-5 before:w-0.5 before:bg-slate-200 pl-2">
-          
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🧳</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">09:00</span>
-                <span class="text-[11px] text-slate-400 font-medium">新村 CO</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">新村チェックアウト ➔ 水原（スウォン）へ移動</div>
-              <p class="text-xs text-slate-500">地下鉄1号線またはITXセマウル号で水原駅へ。スーツケースは駅ロッカーかタクシー移動活用。</p>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time">10:00</span>
+              <span class="tl-place-tag">仙台空港 (SDJ)</span>
             </div>
+            <div class="tl-title">仙台空港到着 ＆ 駐車場へ入庫</div>
+            <div class="tl-desc">空港駐車場または予約済み民間駐車場へお車を入庫し、ターミナルへ移動。</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sendai+Airport" target="_blank" rel="noopener">🗺️ 仙台空港を地図で見る ↗</a>
           </div>
+        </div>
 
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🏯</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">10:30</span>
-                <span class="text-[11px] text-slate-400 font-medium">水原市</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">
-                <a href="https://www.google.com/maps/search/?api=1&query=Hwaseong+Fortress+Suwon" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:underline">
-                  水原華城（Suwon Hwaseong） ↗
-                </a> 観光 ＆ 水原カルビランチ
-              </div>
-              <p class="text-xs text-slate-500">ユネスコ世界文化遺産の城郭散策。名物「水原王カルビ」で贅沢元日ランチ！</p>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time">10:45</span>
+              <span class="tl-place-tag">国際線ターミナル</span>
             </div>
+            <div class="tl-title">チェックイン ＆ 保安検査通過</div>
+            <div class="tl-desc">アシアナ航空カウンターで搭乗手続き、スーツケース2個預け入れ。事前に通信（SIM/eSIM）等の確認。</div>
           </div>
+        </div>
 
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🏨</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">16:00</span>
-                <span class="text-[11px] text-slate-400 font-medium">鍾路3街</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">
-                ソウル市内移動 ➔ 
-                <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Venue+G+Seoul" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">
-                  Hotel Venue G Seoul ↗
-                </a> チェックイン
-              </div>
-              <p class="text-xs text-slate-500">清渓川沿いの好立地ホテルに入室・荷物整理。</p>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card highlight-amber">
+            <div class="tl-top">
+              <span class="tl-time">12:45 ➔ 15:20</span>
+              <span class="tl-place-tag">直行便（所要 2時間35分）</span>
             </div>
+            <div class="tl-title">フライト：仙台 (SDJ) ➔ 仁川 (ICN)</div>
+            <div class="tl-desc">アシアナ航空 OZ151便（機内食サービスあり）。入国申告書等を準備。</div>
           </div>
+        </div>
 
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold shrink-0 z-10 text-xs">🐙</span>
-            <div class="bg-teal-50 rounded-2xl p-4 shadow-sm border border-teal-200 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-xs text-teal-800 bg-teal-100 px-2 py-0.5 rounded">夕食・屋台散策</span>
-                <span class="text-[11px] text-teal-700">鍾路5街</span>
-              </div>
-              <div class="font-extrabold text-base text-slate-900">
-                18:00 
-                <a href="https://www.google.com/maps/search/?api=1&query=Gwangjang+Market+Seoul" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline">
-                  広蔵市場（광장시절） ↗
-                </a> で名物サンナクジ ＆ 屋台グルメ
-              </div>
-              <p class="text-xs text-slate-600">ユッケ＆サンナクジ（テナガダコ踊り食い）、緑豆ピンデトッ、トッポッキ等、元日の熱気あふれる屋台で晩酌！</p>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time">15:20</span>
+              <span class="tl-place-tag">仁川国際空港 T1</span>
             </div>
+            <div class="tl-title">到着・入国手続き ＆ 通信・交通準備</div>
+            <div class="tl-desc">入国審査・荷物受取。手持ちT-money（3枚）のチャージ、および必要に応じてキオスク等でCHECK iN SEOULカード（1枚）の発行・交通残高振替。</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener">🗺️ 仁川国際空港を地図で見る ↗</a>
           </div>
+        </div>
 
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time">16:30</span>
+              <span class="tl-place-tag">空港 ➔ 新村</span>
+            </div>
+            <div class="tl-title">新村（シンチョン）へ移動</div>
+            <div class="tl-desc">・手段A: 空港リムジンバス 6002番（乗り換えなし）<br>・手段B: AREXで弘大入口駅 ➔ タクシーまたは地下鉄で新村へ<br>・手段C: Uber等の大型タクシー配車</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time">18:00</span>
+              <span class="tl-place-tag">新村 (Sinchon)</span>
+            </div>
+            <div class="tl-title">Brown Suites Hotel Sinchon Central チェックイン</div>
+            <div class="tl-desc">2ベッドルームレジデンス。荷物を解いて少しリラックス。</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Brown+Suites+Hotel+Sinchon+Central+Seoul" target="_blank" rel="noopener">🗺️ ホテルを地図で見る ↗</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time">19:00</span>
+              <span class="tl-place-tag">新村・麻浦エリア</span>
+            </div>
+            <div class="tl-title">初夜ディナー ＆ 夜の街散策</div>
+            <div class="tl-desc">翌日の海鮮（ケジャン）に備え、初日は温かいタッカンマリ（鶏鍋）や麻浦エリアのデジカルビ・サムギョプサルなどお肉系で乾杯！</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Mapo+Galbi+Seoul" target="_blank" rel="noopener">🗺️ 麻浦カルビエリアを地図で見る ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 2 TAB -->
+    <section class="tab-panel" id="tab-day2">
+      <div class="day-banner banner-day2">
+        <div>
+          <div class="day-banner-label">Day 2</div>
+          <div class="day-banner-title">12月31日(木)【聖水洞・明洞/東大門・真味食堂 ＆ 大晦日】</div>
+        </div>
+        <div class="day-banner-icon">🦀</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--purple-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--purple-primary);">09:30</span>
+              <span class="tl-place-tag">明洞・東大門</span>
+            </div>
+            <div class="tl-title">明洞・東大門散策 ＆ ショッピング</div>
+            <div class="tl-desc">コスメ、服飾、冬のソウル街歩き。</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Myeongdong+Seoul" target="_blank" rel="noopener">🗺️ 明洞を地図で見る ↗</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--purple-primary);"></div>
+          <div class="tl-card highlight-purple">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--purple-primary);">12:30</span>
+              <span class="tl-place-tag">聖水洞 (Seongsu-dong)</span>
+            </div>
+            <div class="tl-title">聖水洞（ソンス）散策 ＆ カフェ・ショップ巡り 🛍️</div>
+            <div class="tl-desc">娘さんリクエストの最先端スポット！地下鉄2号線で移動もスムーズ。おしゃれカフェやブランドショップ、ポップアップストア散策。</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Seongsu-dong+Seongdong-gu+Seoul" target="_blank" rel="noopener">🗺️ 聖水洞を地図で見る ↗</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--purple-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--purple-primary);">16:30</span>
+              <span class="tl-place-tag">新村・ホテル</span>
+            </div>
+            <div class="tl-title">カフェタイム ＆ ホテルで夜の準備</div>
+            <div class="tl-desc">防寒対策を整え、18:00の真味食堂予約に向けて移動。</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--purple-primary);"></div>
+          <div class="tl-card highlight-green">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--purple-primary);">18:00</span>
+              <span class="tl-badge">Visaコンシェルジュ予約確定</span>
+            </div>
+            <div class="tl-title">ディナー：「真味食堂（진미식당）」カンジャンケジャン 🦀</div>
+            <div class="tl-desc">予約名: Mr. YASUHIRO（大人4名様）。ミシュラン掲載・ソウル最高峰のカンジャンケジャン（渡り蟹醤油漬け）＆甲羅ご飯を堪能！</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Jinmi+Sikdang+Mapo-gu+Seoul" target="_blank" rel="noopener">🗺️ 真味食堂を地図で見る ↗</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--purple-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--purple-primary);">20:00</span>
+              <span class="tl-place-tag">スーパー / コンビニ</span>
+            </div>
+            <div class="tl-title">買い出し（チキン・ドリンク・おつまみ）</div>
+            <div class="tl-desc">韓国フライドチキン（BHCやKyoChon）やチャミスル・ビールを調達。</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--purple-primary);"></div>
+          <div class="tl-card highlight-amber">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--purple-primary);">21:00 〜 カウントダウン</span>
+              <span class="tl-place-tag">新村ホテルの部屋</span>
+            </div>
+            <div class="tl-title">大晦日のお部屋まったり宴会 🥂✨</div>
+            <div class="tl-desc">VPN接続 ➔ NHKプラスで「紅白歌合戦」を観ながら家族で乾杯！ソウルの温かいお部屋でゆっくり2027年カウントダウン。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 3 TAB -->
+    <section class="tab-panel" id="tab-day3">
+      <div class="day-banner banner-day3">
+        <div>
+          <div class="day-banner-label">Day 3</div>
+          <div class="day-banner-title">1月1日(金)【ソウル駅荷物預かり・水原華城・鍾路3街へ】</div>
+        </div>
+        <div class="day-banner-icon">🏯</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--teal-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--teal-primary);">09:30</span>
+              <span class="tl-place-tag">新村 ➔ ソウル駅</span>
+            </div>
+            <div class="tl-title">新村チェックアウト ➔ ソウル駅へ移動</div>
+            <div class="tl-desc">スーツケース2個を持ってソウル駅へ移動。水原（スウォン）日帰りに向けたベストな動線。</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Seoul+Station" target="_blank" rel="noopener">🗺️ ソウル駅を地図で見る ↗</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--teal-primary);"></div>
+          <div class="tl-card highlight-amber">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--teal-primary);">10:00</span>
+              <span class="tl-place-tag">ソウル駅拠点</span>
+            </div>
+            <div class="tl-title">ソウル駅でスーツケース2個を預け入れ 🧳</div>
+            <div class="tl-desc">駅構内ロッカーやT-Luggage、事前にWeb予約可能な荷物預かりサービス（Radical Storage等）を利用して身軽に。</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--teal-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--teal-primary);">10:30</span>
+              <span class="tl-place-tag">ソウル駅 ➔ 水原駅</span>
+            </div>
+            <div class="tl-title">ITX-セマウル号等を利用して水原（スウォン）へ</div>
+            <div class="tl-desc">所要約30分。元日のため座席指定が必要な場合は事前購入、または地下鉄1号線等を活用。</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Suwon+Station" target="_blank" rel="noopener">🗺️ 水原駅を地図で見る ↗</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--teal-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--teal-primary);">11:30</span>
+              <span class="tl-place-tag">水原 (Suwon)</span>
+            </div>
+            <div class="tl-title">水原華城・華城行宮 散策 ＆ 水原カルビランチ 🥩</div>
+            <div class="tl-desc">世界遺産の華城城郭と年中無休の華城行宮を見学。名物「水原王カルビ」で贅沢な元日ランチ！</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hwaseong+Haenggung+Suwon" target="_blank" rel="noopener">🗺️ 華城行宮を地図で見る ↗</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--teal-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--teal-primary);">16:30</span>
+              <span class="tl-place-tag">ソウル駅 ➔ 鍾路3街</span>
+            </div>
+            <div class="tl-title">ソウル駅で荷物受け取り ➔ Hotel Venue G Seoul チェックイン</div>
+            <div class="tl-desc">スーツケース2個をピックアップして2つ目のホテルへ。荷物を整理して夕食へ。</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hotel+Venue+G+Seoul" target="_blank" rel="noopener">🗺️ Hotel Venue G Seoulを地図で見る ↗</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--teal-primary);"></div>
+          <div class="tl-card highlight-green">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--teal-primary);">18:30</span>
+              <span class="tl-place-tag">鍾路5街 / 広蔵市場</span>
+            </div>
+            <div class="tl-title">広蔵市場（광장시장）でサンナクジ ＆ 屋台ディナー 🐙</div>
+            <div class="tl-desc">サンナクジ（テナガダコ踊り食い）、ユッケ、緑豆ピンデトッ、トッポッキなど元日の熱気あふれる屋台で晩酌！</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Gwangjang+Market+Seoul" target="_blank" rel="noopener">🗺️ 広蔵市場を地図で見る ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 4 TAB -->
+    <section class="tab-panel" id="tab-day4">
+      <div class="day-banner banner-day4">
+        <div>
+          <div class="day-banner-label">Day 4</div>
+          <div class="day-banner-title">1月2日(土)【鍾路・益善洞 ➔ 雲西へ移動 ＆ 爆買い＆最終夜】</div>
+        </div>
+        <div class="day-banner-icon">🛍️</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--orange-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--orange-primary);">10:00</span>
+              <span class="tl-place-tag">鍾路3街・益善洞</span>
+            </div>
+            <div class="tl-title">チェックアウト ➔ 益善洞（イクソンドン）散策</div>
+            <div class="tl-desc">韓屋レトロな雰囲気が残るカフェ街でモーニング＆おしゃれ雑貨散步。</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Ikseon-dong+Hanok+Village+Seoul" target="_blank" rel="noopener">🗺️ 益善洞を地図で見る ↗</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--orange-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--orange-primary);">12:30</span>
+              <span class="tl-place-tag">ソウル市内ランチ</span>
+            </div>
+            <div class="tl-title">昼食（ソルロンタン、タッカルビなど）</div>
+            <div class="tl-desc">あったかいスープ料理（神仙ソルロンタン等）で体を温めます。</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--orange-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--orange-primary);">14:30</span>
+              <span class="tl-place-tag">移動 (ソウル ➔ 雲西)</span>
+            </div>
+            <div class="tl-title">AREXで空港手前の「雲西（ウンソ）駅」へ移動</div>
+            <div class="tl-desc">明日の早朝便に備えて空港至近エリアへ前泊移動。</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--orange-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--orange-primary);">16:00</span>
+              <span class="tl-place-tag">雲西駅前</span>
+            </div>
+            <div class="tl-title">Golden Tulip Incheon Airport Hotel チェックイン</div>
+            <div class="tl-desc">駅目の前で移動も楽々。荷物を置いたら買い物へ。</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Golden+Tulip+Incheon+Airport+Hotel+Suites" target="_blank" rel="noopener">🗺️ ホテルを地図で見る ↗</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--orange-primary);"></div>
+          <div class="tl-card highlight-amber">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--orange-primary);">17:00</span>
+              <span class="tl-place-tag">お土産大爆買い</span>
+            </div>
+            <div class="tl-title">ロッテマート 永宗空都市店 🛒</div>
+            <div class="tl-desc">韓国のり、ラーメン、お菓子、調味料など家族全員のお土産を一気に購入！CHECK iN SEOULカードの特典やWiseカードを活用。</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Lotte+Mart+Yeongjongdo+Unseo" target="_blank" rel="noopener">🗺️ ロッテマートを地図で見る ↗</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--orange-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--orange-primary);">19:00</span>
+              <span class="tl-place-tag">雲西駅周辺</span>
+            </div>
+            <div class="tl-title">ラストディナー ＆ 荷造りパッキング</div>
+            <div class="tl-desc">サムギョプサルやチキンで最後の夜。スーツケース2個の重量を確認しながらパッキング完了。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 5 TAB -->
+    <section class="tab-panel" id="tab-day5">
+      <div class="day-banner banner-day5">
+        <div>
+          <div class="day-banner-label">Day 5</div>
+          <div class="day-banner-title">1月3日(日)【仁川空港〜仙台帰国〜山形自宅へ】</div>
+        </div>
+        <div class="day-banner-icon">🏠</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--green-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--green-primary);">06:40</span>
+              <span class="tl-place-tag">雲西駅 ➔ 仁川T1</span>
+            </div>
+            <div class="tl-title">早朝チェックアウト ＆ 空港へ</div>
+            <div class="tl-desc">AREX普通電車で雲西駅から仁川国際空港第1ターミナルへ（2駅・約8分）。</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--green-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--green-primary);">07:05</span>
+              <span class="tl-place-tag">仁川国際空港 (ICN)</span>
+            </div>
+            <div class="tl-title">チェックイン・保安検査・免税品受け取り</div>
+            <div class="tl-desc">出発2時間半前到着。アシアナカウンターで手続きし最後のお買い物。</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener">🗺️ 仁川国際空港を地図で見る ↗</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--green-primary);"></div>
+          <div class="tl-card highlight-green">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--green-primary);">09:35 ➔ 11:45</span>
+              <span class="tl-place-tag">復路フライト（所要 2時間10分）</span>
+            </div>
+            <div class="tl-title">フライト：仁川 (ICN) ➔ 仙台 (SDJ)</div>
+            <div class="tl-desc">アシアナ航空 OZ152便（機内食サービスあり）。</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--green-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--green-primary);">11:45 〜 13:00</span>
+              <span class="tl-place-tag">仙台空港 (SDJ)</span>
+            </div>
+            <div class="tl-title">仙台空港到着 ➔ 入国・税関 ➔ プリウスへ</div>
+            <div class="tl-desc">スーツケース2個を回収し、駐車場から自家用車を出庫。</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sendai+Airport" target="_blank" rel="noopener">🗺️ 仙台空港を地図で見る ↗</a>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color: var(--green-primary);"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <span class="tl-time" style="color: var(--green-primary);">14:30</span>
+              <span class="tl-place-tag">山形市自宅</span>
+            </div>
+            <div class="tl-title">無事自宅に到着・解散 🏠</div>
+            <div class="tl-desc">お疲れ様でした！最高の年末年始韓国旅行完了。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMO & PREP TAB -->
+    <section class="tab-panel" id="tab-memo">
+      <div class="info-card">
+        <div class="card-title">✅ 持ち物・決済チェックリスト</div>
+        <div class="card-desc" style="margin-bottom: 12px;">スーツケース2個（親夫婦用1・娘二人用1）と手荷物の準備状況。</div>
+
+        <label class="check-item">
+          <input type="checkbox">
+          <span><strong>パスポート（4名分）</strong>（有効期限6ヶ月以上確認）</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <span><strong>交通系カード（合計4枚）</strong>：手持ちT-money 3枚（チャージ用ウォン準備）＋ <strong>CHECK iN SEOULカード 1枚</strong>（4枚目用＆ロッテマート割引）</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <span><strong>メイン決済（Wiseカード）</strong>（現地ショッピング・ホテル・ロッテマート用）</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <span><strong>予備クレジットカード</strong>（JALカード / 楽天カード等・デポジット＆予備）</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <span><strong>現金（韓国ウォン）</strong>（広蔵市場の屋台・T-money現金チャージ用）</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <span><strong>変圧プラグ</strong>（SEタイプ / Cタイプ）</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <span><strong>MillenVPN アプリ</strong>（NHKプラスで大晦日紅白歌合戦を視聴）</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <span><strong>SIM / eSIM</strong>（事前設定＆到着時切り替え準備）</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <span><strong>防寒具</strong>（極暖ヒートテック、ダウン、カイロ、手袋、Gore-Texシューズ）</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <span><strong>常備薬・胃腸薬・絆創膏</strong></span>
+        </label>
+      </div>
+
+      <div class="info-card">
+        <div class="card-title">📱 現地必須アプリ</div>
+        <div class="card-desc">
+          • <strong>NAVER Map</strong>：韓国の徒歩・電車・バスルート検索に必須。<br>
+          • <strong>Uber</strong>：韓国でもそのまま使える配車アプリ（4人＋荷物移動に便利）。<br>
+          • <strong>Google翻訳 / Papago</strong>：メニュー写真のリアルタイムカメラ翻訳が強力。
         </div>
       </div>
 
-      <!-- Day 4 -->
-      <div id="content-day4" class="tab-content hidden space-y-4">
-        <!-- ヘッダーバナー (オレンジ) -->
-        <div class="bg-amber-600 text-white rounded-2xl p-4 shadow-md flex items-center justify-between">
-          <div>
-            <span class="bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Day 4</span>
-            <h2 class="text-lg font-bold mt-1">01月02日(土) 【ソウル〜雲西へ移動 ＆ 爆買い＆最終夜】</h2>
-          </div>
-          <i data-lucide="shopping-bag" class="w-7 h-7 text-amber-200 shrink-0"></i>
-        </div>
-
-        <div class="space-y-3 relative before:absolute before:inset-0 before:left-5 before:w-0.5 before:bg-slate-200 pl-2">
-          
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0 z-10 text-xs">☕</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">10:00</span>
-                <span class="text-[11px] text-slate-400 font-medium">鍾路・益善洞</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">鍾路チェックアウト ➔ 益善洞（イクソンドン）散策</div>
-              <p class="text-xs text-slate-500">古民家レトロな雰囲気が残る韓屋街でカフェタイム＆おしゃれ雑貨散歩。</p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🥣</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">13:00</span>
-                <span class="text-[11px] text-slate-400 font-medium">ソウル市内ランチ</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">昼食（ソルロンタン、タッカルビなど）</div>
-              <p class="text-xs text-slate-500">あっかいスープ料理（神仙ソルロンタン等）で体を芯から温める。</p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🚆</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">15:00</span>
-                <span class="text-[11px] text-slate-400 font-medium">移動 (ソウル➔雲西)</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">AREXで空港手前の「雲西（ウンソ）駅」へ移動</div>
-              <p class="text-xs text-slate-500">明日の早朝便に備えて空港至近エリアへ前泊移動。</p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🏨</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">16:30</span>
-                <span class="text-[11px] text-slate-400 font-medium">雲西駅前</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">
-                <a href="https://www.google.com/maps/search/?api=1&query=Golden+Tulip+Incheon+Airport+Hotel+Suites" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">
-                  Golden Tulip Incheon Airport Hotel チェックイン ↗
-                </a>
-              </div>
-              <p class="text-xs text-slate-500">駅目の前で快適。お部屋に荷物を置いたら買い物へ。</p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold shrink-0 z-10 text-xs">🛒</span>
-            <div class="bg-amber-50 rounded-2xl p-4 shadow-sm border border-amber-300 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-xs text-amber-900 bg-amber-200 px-2 py-0.5 rounded">お土産爆買い</span>
-                <span class="text-[11px] text-amber-800">スーパー爆買い</span>
-              </div>
-              <div class="font-extrabold text-base text-slate-900">
-                17:30 
-                <a href="https://www.google.com/maps/search/?api=1&query=Lotte+Mart+Yeongjong+Sky+City+Incheon" target="_blank" rel="noopener noreferrer" class="text-amber-800 underline">
-                  ロッテマート 永宗空都市店 ↗
-                </a>
-              </div>
-              <p class="text-xs text-slate-600">韓国のり、人気ラーメン、お菓子、調味料など家族全員のお土産をここで一気に調達！</p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🍖</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">19:00</span>
-                <span class="text-[11px] text-slate-400 font-medium">雲西駅周辺</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">ラストディナー ＆ 荷造りパッキング</div>
-              <p class="text-xs text-slate-500">サムギョプサルやチキンで締めくくり。翌日の早朝チェックアウトに向けて荷物を完璧に整理。</p>
-            </div>
-          </div>
-
-        </div>
+      <div class="info-card">
+        <div class="card-title">✍️ 聖水洞・買い物・自由メモ</div>
+        <textarea class="memo-textarea" id="freeMemoArea" placeholder="聖水洞で行きたいお店（fwee, Tamburins等）や、ロッテマートで買うものリストなどを自由にメモできます。"></textarea>
       </div>
 
-      <!-- Day 5 -->
-      <div id="content-day5" class="tab-content hidden space-y-4">
-        <!-- ヘッダーバナー (緑) -->
-        <div class="bg-emerald-600 text-white rounded-2xl p-4 shadow-md flex items-center justify-between">
-          <div>
-            <span class="bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Day 5</span>
-            <h2 class="text-lg font-bold mt-1">01月03日(日) 【仁川空港〜仙台帰国〜山形へ】</h2>
-          </div>
-          <i data-lucide="plane-landing" class="w-7 h-7 text-emerald-200 shrink-0"></i>
-        </div>
-
-        <div class="space-y-3 relative before:absolute before:inset-0 before:left-5 before:w-0.5 before:bg-slate-200 pl-2">
-          
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold shrink-0 z-10 text-xs">⏰</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">06:40</span>
-                <span class="text-[11px] text-slate-400 font-medium">雲西駅 ➔ 仁川T1</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">早朝チェックアウト ＆ 空港へ</div>
-              <p class="text-xs text-slate-500">AREX普通電車で雲西駅から仁川国際空港第1ターミナルへ（2駅・約8分）。</p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold shrink-0 z-10 text-xs">✈️</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">07:05</span>
-                <span class="text-[11px] text-slate-400 font-medium">仁川国際空港 (ICN)</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">チェックイン・保安検査・免税品受け取り</div>
-              <p class="text-xs text-slate-500">出発2時間半前到着。事前購入免税品のピックアップ＆最後のお買い物。</p>
-            </div>
-          </div>
-
-          <!-- フライト強調カード -->
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0 z-10 text-xs">✈️</span>
-            <div class="bg-emerald-50 rounded-2xl p-4 shadow-sm border border-emerald-300 flex-1 space-y-2">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-xs text-emerald-800 bg-emerald-200 px-2 py-0.5 rounded">復路フライト（直行便）</span>
-                <span class="text-xs font-bold text-emerald-800">所要: 2時間10分</span>
-              </div>
-              <div class="flex items-center justify-between text-slate-900 font-extrabold text-base">
-                <div>仁川 (ICN) <span class="text-xs font-normal text-slate-500 block">09:35 発</span></div>
-                <div class="text-emerald-600 text-xs">➔</div>
-                <div>仙台 (SDJ) <span class="text-xs font-normal text-slate-500 block">11:45 着</span></div>
-              </div>
-              <p class="text-[11px] text-emerald-900/80">アシアナ航空 OZ152便 ｜ 機内食サービスあり</p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold shrink-0 z-10 text-xs">🚗</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">11:45 〜 13:00</span>
-                <span class="text-[11px] text-slate-400 font-medium">仙台空港（SDJ）</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">仙台空港到着 ➔ 入国・税関 ➔ 車へ</div>
-              <p class="text-xs text-slate-500">荷物をピックアップし駐車場から自家用車（プリウス）を出庫。</p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 relative">
-            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0 z-10 text-xs">🏠</span>
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex-1 space-y-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-slate-900">14:30</span>
-                <span class="text-[11px] text-slate-400 font-medium">山形市自宅</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm">無事自宅に到着・解散 🏠</div>
-              <p class="text-xs text-slate-500">お疲れ様でした！最高の年末年始韓国旅行完了。</p>
-            </div>
-          </div>
-
-        </div>
+      <div class="advice-box">
+        <strong>💡 4人移動のコツ＆アドバイス：</strong><br>
+        ソウル市内での短距離〜中距離移動は、寒さを避けるためにも<strong>「タクシー（Uber配車など）」</strong>が圧倒的に快適です。4人で乗れば地下鉄料金と大差なく目的地へ直行できます。
       </div>
 
-      <!-- メモ・準備 タブ -->
-      <div id="content-memo" class="tab-content hidden space-y-4">
-        
-        <!-- 持ち物チェックリスト -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-3">
-          <div class="flex items-center gap-2 text-blue-600 font-bold text-sm border-b pb-2">
-            <i data-lucide="check-square" class="w-4 h-4"></i> 持ち物チェックリスト
-          </div>
-          <div class="space-y-2 text-xs sm:text-sm text-slate-700">
-            <label class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 cursor-pointer">
-              <input type="checkbox" class="mt-0.5 rounded text-blue-600">
-              <span><strong>パスポート</strong>（有効期限6ヶ月以上）</span>
-            </label>
-            <label class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 cursor-pointer">
-              <input type="checkbox" class="mt-0.5 rounded text-blue-600">
-              <span><strong>T-moneyカード</strong>（手持ち2〜3枚持参＋不足1枚現地購入・チャージ用ウォン準備）</span>
-            </label>
-            <label class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 cursor-pointer">
-              <input type="checkbox" class="mt-0.5 rounded text-blue-600">
-              <span><strong>Wiseカード</strong>（外貨決済用プリペットカード）</span>
-            </label>
-            <label class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 cursor-pointer">
-              <input type="checkbox" class="mt-0.5 rounded text-blue-600">
-              <span><strong>予備クレジットカード</strong>（コンシェルジュ使用・JALカード / 楽天カード等）</span>
-            </label>
-            <label class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 cursor-pointer">
-              <input type="checkbox" class="mt-0.5 rounded text-blue-600">
-              <span><strong>現金（韓国ウォン）</strong>（屋台・T-moneyチャージ用）</span>
-            </label>
-            <label class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 cursor-pointer">
-              <input type="checkbox" class="mt-0.5 rounded text-blue-600">
-              <span><strong>変圧プラグ</strong>（SEタイプ / Cタイプ）</span>
-            </label>
-            <label class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 cursor-pointer">
-              <input type="checkbox" class="mt-0.5 rounded text-blue-600">
-              <span><strong>MillenVPN アプリ</strong>（NHKプラスで紅白視聴用）</span>
-            </label>
-            <label class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 cursor-pointer">
-              <input type="checkbox" class="mt-0.5 rounded text-blue-600">
-              <span><strong>SIM / eSIM</strong>（事前設定・認可準備）</span>
-            </label>
-            <label class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 cursor-pointer">
-              <input type="checkbox" class="mt-0.5 rounded text-blue-600">
-              <span><strong>防寒具</strong>（極暖ヒートテック、ダウン、カイロ、手袋、Gore-Texシューズ）</span>
-            </label>
-            <label class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 cursor-pointer">
-              <input type="checkbox" class="mt-0.5 rounded text-blue-600">
-              <span><strong>常備薬・胃腸薬・絆創膏</strong></span>
-            </label>
-          </div>
-        </div>
-
-        <!-- 現地必須アプリ -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-3">
-          <div class="flex items-center gap-2 text-indigo-600 font-bold text-sm border-b pb-2">
-            <i data-lucide="smartphone" class="w-4 h-4"></i> 現地必須アプリ
-          </div>
-          <div class="space-y-2 text-xs">
-            <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-100">
-              <div class="font-bold text-emerald-900 text-sm">🗺️ NAVER Map</div>
-              <p class="text-emerald-800 mt-0.5">韓国のGoogle Map。徒歩・電車・バスルート検索に必須。</p>
-            </div>
-            <div class="bg-amber-50 p-3 rounded-xl border border-amber-100">
-              <div class="font-bold text-amber-900 text-sm">🚕 Kakao T</div>
-              <p class="text-amber-800 mt-0.5">4人移動用の大型タクシー（Venti）手配に便利。</p>
-            </div>
-            <div class="bg-blue-50 p-3 rounded-xl border border-blue-100">
-              <div class="font-bold text-blue-900 text-sm">🗣️ Google翻訳 / Papago</div>
-              <p class="text-blue-800 mt-0.5">メニュー写真のリアルタイムカメラ翻訳が強力。</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4人移動のコツ＆アドバイス -->
-        <div class="bg-blue-50/80 rounded-2xl p-5 border border-blue-200 space-y-2 text-xs text-blue-950">
-          <div class="font-bold text-sm text-blue-900 flex items-center gap-1.5">
-            <i data-lucide="help-circle" class="w-4 h-4"></i> 4人移動のコツ＆アドバイス
-          </div>
-          <p>・ソウル市内での短距離・中距離移動は、電車よりも<strong>「タクシー（Kakao TでVenti配車）」</strong>が極めてお得で快適です。4人で割ると地下鉄とほぼ同額〜少し高いレベルで目的地へ直行できます。</p>
-          <p>・12月〜1月は極寒期（マイナス10度前後になることも）のため、屋外徒歩移動を避けタクシー利用を推奨します。</p>
-        </div>
-
-        <!-- 緊急連絡先 -->
-        <div class="bg-rose-50/80 rounded-2xl p-5 border border-rose-200 space-y-2 text-xs text-rose-950">
-          <div class="font-bold text-sm text-rose-900 flex items-center gap-1.5">
-            <i data-lucide="phone-call" class="w-4 h-4"></i> 緊急連絡先
-          </div>
-          <div class="bg-white/80 p-2.5 rounded-xl border border-rose-200/80 space-y-1">
-            <div class="font-bold">在大韓民国日本国大使館（ソウル）</div>
-            <p class="font-mono text-rose-700">+82-2-2170-5200</p>
-          </div>
-          <div class="bg-white/80 p-2.5 rounded-xl border border-rose-200/80 space-y-1">
-            <div class="font-bold">警察 (Police) / 救急・消防 (Ambulance)</div>
-            <p class="font-mono text-rose-700">112 / 119</p>
-          </div>
-        </div>
-
+      <div class="emergency-box">
+        <strong>🚨 緊急連絡先：</strong><br>
+        • 在大韓民国日本国大使館（ソウル）：+82-2-2170-5200<br>
+        • 警察 (Police) / 救急・消防：112 / 119
       </div>
-
-    </div>
+    </section>
   </main>
 
-  <!-- フッター -->
-  <footer class="mt-12 text-center text-xs text-slate-400">
+  <!-- Footer -->
+  <footer class="site-footer">
     永沢家 2026-2027 韓国旅行プロジェクト ✈️
   </footer>
+</div>
 
-  <!-- タブ切替JavaScript -->
-  <script>
-    // Lucideアイコン初期化
-    lucide.createIcons();
+<script>
+  const tabOrder = ["overview", "day1", "day2", "day3", "day4", "day5", "memo"];
+  const tabButtons = document.querySelectorAll(".tab-btn");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+  const swipeContainer = document.getElementById("swipeContainer");
 
-    function switchTab(tabId) {
-      // 全コンテンツ非表示
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      // 対象表示
-      document.getElementById('content-' + tabId).classList.remove('hidden');
+  function activateTab(tabId) {
+    if (!tabOrder.includes(tabId)) return;
 
-      // 全タブボタンのスタイル初期化
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.className = "tab-btn flex-1 py-2.5 px-3 rounded-lg text-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-all flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold";
-      });
+    tabButtons.forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.tab === tabId);
+      if (btn.dataset.tab === tabId) {
+        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
 
-      // アクティブタブのスタイル
-      const activeTab = document.getElementById('tab-' + tabId);
-      activeTab.className = "tab-btn flex-1 py-2.5 px-3 rounded-lg text-center bg-blue-600 text-white font-bold whitespace-nowrap transition-all shadow-sm flex items-center justify-center gap-1.5 text-xs sm:text-sm";
+    tabPanels.forEach((panel) => {
+      panel.classList.toggle("active", panel.id === "tab-" + tabId);
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activateTab(btn.dataset.tab);
+    });
+  });
+
+  // Touch swipe handling for tabs
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  swipeContainer.addEventListener("touchstart", (e) => {
+    if (!e.touches || e.touches.length === 0) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  swipeContainer.addEventListener("touchend", (e) => {
+    if (!e.changedTouches || e.changedTouches.length === 0) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+
+    // Horizontal swipe threshold
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      const currentPanel = document.querySelector(".tab-panel.active");
+      const currentId = currentPanel ? currentPanel.id.replace("tab-", "") : "overview";
+      const idx = tabOrder.indexOf(currentId);
+
+      if (dx < 0 && idx < tabOrder.length - 1) {
+        activateTab(tabOrder[idx + 1]);
+      } else if (dx > 0 && idx > 0) {
+        activateTab(tabOrder[idx - 1]);
+      }
     }
-  </script>
+  }, { passive: true });
+</script>
 </body>
 </html>
