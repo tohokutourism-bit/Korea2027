@@ -389,6 +389,398 @@ body {
   align-items: center;
   gap: 6px;
   margin-top: 10px;
+  padding: 8px 14
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韓国・ソウル&水原 年末年始旅のしおり</title>
+<style>
+:root {
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-light: #e2e8f0;
+  --blue-primary: #2563eb;
+  --blue-light: #eff6ff;
+  --purple-primary: #7c3aed;
+  --purple-light: #f5f3ff;
+  --teal-primary: #0d9488;
+  --teal-light: #f0fdfa;
+  --orange-primary: #ea580c;
+  --orange-light: #fff7ed;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --green-primary: #16a34a;
+  --green-light: #f0fdf4;
+  --red-soft: #fef2f2;
+  --red-border: #fecaca;
+  --shadow-card: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.app-container {
+  max-width: 680px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: #ffffff;
+  box-shadow: 0 0 24px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+/* Header */
+.hero-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+  color: #ffffff;
+  padding: 24px 20px 24px;
+}
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+.hero-pill {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.hero-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+.hero-subtitle {
+  font-size: 13px;
+  color: #dbeafe;
+  margin-bottom: 18px;
+}
+.flight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.flight-box {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.flight-label {
+  font-size: 11px;
+  color: #bfdbfe;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.flight-route {
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.plane-icon {
+  display: inline-block;
+  font-size: 15px;
+}
+/* Navigation Tabs */
+.tab-bar {
+  display: flex;
+  overflow-x: auto;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  scrollbar-width: none;
+}
+.tab-bar::-webkit-scrollbar {
+  display: none;
+}
+.tab-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.tab-btn.active {
+  background: var(--blue-primary);
+  color: #ffffff;
+  border-color: var(--blue-primary);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+/* Content Area */
+.content-area {
+  padding: 18px;
+  flex: 1;
+  background-color: #ffffff;
+}
+.tab-panel {
+  display: none;
+}
+.tab-panel.active {
+  display: block;
+}
+/* Cards */
+.info-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+}
+.card-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.tag-blue { background: var(--blue-light); color: var(--blue-primary); }
+.tag-purple { background: var(--purple-light); color: var(--purple-primary); }
+.tag-teal { background: var(--teal-light); color: var(--teal-primary); }
+.tag-orange { background: var(--orange-light); color: var(--orange-primary); }
+.tag-green { background: var(--green-light); color: var(--green-primary); }
+
+.card-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+.card-desc {
+  font-size: 13.5px;
+  color: #475569;
+}
+.section-heading {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 22px 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-main);
+}
+.section-badge {
+  font-size: 11px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+/* Route Chips */
+.route-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+.route-chip {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+.route-arrow {
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 12px;
+}
+/* MyMap Container */
+.mymap-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+}
+.mymap-frame-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 65%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  margin-top: 10px;
+}
+.mymap-frame-wrap iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* Day Banner */
+.day-banner {
+  border-radius: 14px;
+  padding: 16px 18px;
+  color: #ffffff;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.banner-day1 { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+.banner-day2 { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+.banner-day3 { background: linear-gradient(135deg, #0d9488, #0f766e); }
+.banner-day4 { background: linear-gradient(135deg, #ea580c, #c2410c); }
+.banner-day5 { background: linear-gradient(135deg, #16a34a, #15803d); }
+
+.day-banner-label {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.9;
+  margin-bottom: 2px;
+}
+.day-banner-title {
+  font-size: 16.5px;
+  font-weight: 800;
+}
+.day-banner-icon {
+  font-size: 24px;
+}
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 26px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: #e2e8f0;
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 16px;
+}
+.tl-dot {
+  position: absolute;
+  left: -24px;
+  top: 14px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid var(--blue-primary);
+}
+.tl-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+}
+.tl-card.highlight-green {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+.tl-card.highlight-amber {
+  border-color: var(--amber-border);
+  background: var(--amber-soft);
+}
+.tl-card.highlight-purple {
+  border-color: #ddd6fe;
+  background: #f5f3ff;
+}
+.tl-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+.tl-time {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--blue-primary);
+}
+.tl-place-tag {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.tl-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #16a34a;
+  color: #ffffff;
+}
+.tl-title {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+.tl-desc {
+  font-size: 13px;
+  color: #475569;
+}
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  text-decoration: none;
+}
+.map-link:hover {
+  text-decoration: underline;
+}
+.doc-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
   padding: 8px 14px;
   background: #f5f3ff;
   border: 1px solid #c4b5fd;
@@ -607,7 +999,7 @@ body {
       <div class="mymap-frame-wrap">
         <iframe
           id="customMyMapFrame"
-          src="https://www.google.com/maps/d/embed?mid=1ZTuAiTPw0cNsEhlHyTyl9iA46iFO8Ac"
+          src="https://www.google.com/maps/d/embed?mid=1ZTuAiTPw0cNsEhlHyTyI9iA46iFO8Ac"
           title="韓国旅行 主な訪問予定地マイマップ"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade">
@@ -793,7 +1185,7 @@ body {
           <div class="tl-desc">娘さんたちご希望の最旬スポット! 地下鉄2号線で直行。おしゃれカフェ、ビューティーブランド (fwee, Tamburins等)、アパレルショップ散策。</div>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Seongsu-dong+Seongdong-gu+Seoul" target="_blank" rel="noopener">聖水洞を地図で見る ↗</a>
           <br>
-          <a class="doc-link-btn" href="https://docs.google.com/document/d/1" target="_blank" rel="noopener">📖 明莉おすすめの聖水スポットリスト ↗</a>
+          <a class="doc-link-btn" href="https://docs.google.com/document/d/1_bmJQlqHIBGkJyGZrXIEA3Q5HamsXMF_hrHsagxMvnk/edit?usp=drivesdk" target="_blank" rel="noopener">📖 明莉おすすめの聖水スポットリスト ↗</a>
         </div>
       </div>
 
