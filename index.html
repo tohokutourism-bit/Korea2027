@@ -26,6 +26,7 @@
   --green-light: #f0fdf4;
   --red-soft: #fef2f2;
   --red-border: #fecaca;
+  --jcb-primary: #0066b2;
   --shadow-card: 0 4px 12px rgba(15, 23, 42, 0.05);
 }
 * {
@@ -336,6 +337,10 @@ body {
   border-color: #ddd6fe;
   background: #f5f3ff;
 }
+.tl-card.highlight-blue {
+  border-color: #93c5fd;
+  background: var(--blue-light);
+}
 .tl-top {
   display: flex;
   justify-content: space-between;
@@ -362,6 +367,14 @@ body {
   background: #16a34a;
   color: #ffffff;
 }
+.tl-badge-jcb {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--jcb-primary);
+  color: #ffffff;
+}
 .tl-title {
   font-size: 15px;
   font-weight: 800;
@@ -372,11 +385,21 @@ body {
   font-size: 13px;
   color: #475569;
 }
+.sub-note {
+  margin-top: 8px;
+  padding: 9px 11px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 102, 178, 0.25);
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: #1e293b;
+}
 .map-link {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   margin-top: 8px;
+  margin-right: 12px;
   font-size: 12px;
   font-weight: 700;
   color: var(--blue-primary);
@@ -390,6 +413,7 @@ body {
   align-items: center;
   gap: 6px;
   margin-top: 10px;
+  margin-right: 6px;
   padding: 8px 14px;
   background: #f5f3ff;
   border: 1px solid #c4b5fd;
@@ -402,6 +426,43 @@ body {
 }
 .doc-link-btn:hover {
   background: #ede9fe;
+}
+.naver-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  margin-right: 6px;
+  padding: 8px 14px;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #15803d;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.naver-link-btn:hover {
+  background: #dcfce7;
+}
+/* Memo Table */
+.memo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin-top: 8px;
+}
+.memo-table th, .memo-table td {
+  border: 1px solid var(--border-light);
+  padding: 7px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.memo-table th {
+  background: var(--bg-subtle);
+  font-weight: 700;
+  color: var(--text-main);
 }
 /* Checklist & Memo */
 .checklist-group {
@@ -542,15 +603,15 @@ body {
     </div>
 
     <div class="info-card">
-      <span class="card-tag tag-teal">移動・人数</span>
-      <div class="card-title">大人4名(永沢家:康弘・照美・美嶺・朱莉)</div>
-      <div class="card-desc">山形市自宅 → プリウス(スーツケース2個) → 仙台空港(SDJ) ✈ 仁川(ICN)</div>
+      <span class="card-tag tag-teal">移動・人数・荷物</span>
+      <div class="card-title">大人4名(永沢家:康弘・照美・未麗・明莉)</div>
+      <div class="card-desc">山形市自宅 → 50系プリウス(<strong>Lサイズスーツケース2個＋折りたたみ布袋</strong>) → 仙台空港(SDJ) ✈ 仁川(ICN)</div>
     </div>
 
     <div class="info-card">
       <span class="card-tag tag-orange">旅のポイント</span>
       <div class="card-title">年末年始&最高峰グルメ&ショッピング周遊</div>
-      <div class="card-desc">新村ローカル定食、夫婦よもぎ蒸し＆エステ(Hera等)・明洞餃子、聖水洞カフェ散策、真味食堂カンジャンケジャン、水原華城&ノースフェイス、広蔵市場ユッケ&サンナクチ、東大門雑貨・小物巡り、ロッテマート爆買い、仁川空港プライオリティパスラウンジ朝食</div>
+      <div class="card-desc">新村コプチャン＆ソルロンタン、夫婦スパ（HERAエステ本店・JCB 40%OFF）・明洞散策＆明洞餃子、聖水洞カフェ巡り、真味食堂カンジャンケジャン、水原華城&ノースフェイス、広蔵市場ユッケ&サンナクチ、東大門雑貨巡り、ロッテマート爆買い、仁川空港ラウンジ朝食</div>
     </div>
 
     <div class="section-heading">
@@ -561,14 +622,14 @@ body {
     <div class="info-card">
       <span class="card-tag tag-blue">12/30 - 01/01 (2泊) 新村 (Sinchon)</span>
       <div class="card-title">Brown Suites Hotel Sinchon Central</div>
-      <div class="card-desc">広々としたスイートレジデンス。新村エリアのローカル食堂・スーパーも徒歩圏内。</div>
+      <div class="card-desc">広々としたスイートレジデンス（12/28までキャンセル無料枠）。新村エリアのコプチャン・ソルロンタン名店やスーパーも徒歩圏内。</div>
       <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Brown+Suites+Hotel+Sinchon+Central+Seoul" target="_blank" rel="noopener">Googleマップで開く ↗</a>
     </div>
 
     <div class="info-card">
       <span class="card-tag tag-purple">01/01 - 01/02 (1泊) 鍾路3街 (Jongno 3-ga)</span>
       <div class="card-title">Hotel Venue G Seoul</div>
-      <div class="card-desc">清渓川沿いの好立地。広蔵市場でのユッケ・サンナクチ晩酌や益善洞散策にも抜群のアクセス。</div>
+      <div class="card-desc">清渓川沿いの好立地。チェックイン前の<strong>無料荷物預かり</strong>を活用し、水原観光や広蔵市場でのユッケ・サンナクチ晩酌・益善洞散策にも抜群のアクセス。</div>
       <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hotel+Venue+G+Seoul" target="_blank" rel="noopener">Googleマップで開く ↗</a>
     </div>
 
@@ -594,7 +655,7 @@ body {
         <span class="route-arrow">→</span>
         <span class="route-chip">新村(2泊)</span>
         <span class="route-arrow">→</span>
-        <span class="route-chip">ソウル駅・水原(日帰り)</span>
+        <span class="route-chip">鍾路3街荷預け・水原(日帰り)</span>
         <span class="route-arrow">→</span>
         <span class="route-chip">鍾路3街(1泊)</span>
         <span class="route-arrow">→</span>
@@ -651,8 +712,8 @@ body {
             <span class="tl-time">08:30</span>
             <span class="tl-place-tag">移動時間:約90分</span>
           </div>
-          <div class="tl-title">山形市自宅を出発(プリウス)</div>
-          <div class="tl-desc">スーツケース計2個(親用1・娘用1)を積み込み出発。高速道路の積雪・凍結に留意。</div>
+          <div class="tl-title">山形市自宅を出発(50系プリウス)</div>
+          <div class="tl-desc"><strong>Lサイズスーツケース計2個＋折りたたみ布袋</strong>を積み込み出発（4人乗車でトランクに無理なく積載）。高速道路の積雪・凍結に留意。</div>
         </div>
       </div>
 
@@ -689,19 +750,24 @@ body {
             <span class="tl-place-tag">直行便(所要2時間35分)</span>
           </div>
           <div class="tl-title">フライト: 仙台 (SDJ) → 仁川 (ICN)</div>
-          <div class="tl-desc">KE2196便 (旧OZ151)。機内食あり。入国申告書を機内で記入。</div>
+          <div class="tl-desc">KE2196便 (旧OZ151)。機内食あり。出発72時間前までにオンライン登録した<strong>電子入国申告書（e-Arrival Card）</strong>でスムーズに入国準備。</div>
         </div>
       </div>
 
       <div class="tl-item">
         <div class="tl-dot"></div>
-        <div class="tl-card">
+        <div class="tl-card highlight-blue">
           <div class="tl-top">
             <span class="tl-time">15:20</span>
             <span class="tl-place-tag">仁川国際空港 T1</span>
           </div>
-          <div class="tl-title">到着・入国&交通準備</div>
-          <div class="tl-desc">手持ち T-money(2枚)・WOWPASS(1枚)のチャージ。空港コンビニ等でT-money(1枚)を買い足し、家族4人分のカードをセット完了。</div>
+          <div class="tl-title">到着・入国 &amp; 19万ウォン出金・ICカード4枚準備・保険有効化</div>
+          <div class="tl-desc">
+            ① <strong>WiseカードATM出金：</strong>ウリ銀行または新韓銀行ATMで<strong>19万ウォン</strong>出金（※通貨は必ず「韓国ウォン / KRW」選択）。<br>
+            ② <strong>コンビニ（CU/GS25等）：</strong>新規T-money 1枚購入（約4,000W）＋既存T-money 2枚（残約1,800W）＋WOWPASS交通枠に各13,000〜15,000W現金チャージ（<em>「ティモニ チュンジョン へジュセヨ」</em>）。<br>
+            ③ <strong>WOWPASS機械：</strong>決済残高枠に<strong>50,000W</strong>を現金チャージ（手数料無料）。<br>
+            ④ <strong>未麗さん保険有効化：</strong>セゾンゴールドAMEXで<strong>AREX 1回用切符</strong>を決済（利用付帯トリガー）。
+          </div>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener">仁川国際空港を地図で見る ↗</a>
         </div>
       </div>
@@ -714,7 +780,7 @@ body {
             <span class="tl-place-tag">空港 → 新村</span>
           </div>
           <div class="tl-title">新村 (シンチョン)へ移動</div>
-          <div class="tl-desc">Uber大型車（大型タクシー）で4人＋荷物スムーズ直行、または空港リムジンバス6002番/AREXで新村へ。</div>
+          <div class="tl-desc">Uber大型車（大型タクシー）で4人＋荷物スムーズ直行（バス4人分と運賃差が小さく、寒さや荷物移動の負担なしで玄関横付け可能）。</div>
         </div>
       </div>
 
@@ -726,7 +792,7 @@ body {
             <span class="tl-place-tag">新村 (Sinchon)</span>
           </div>
           <div class="tl-title">Brown Suites Hotel Sinchon Central チェックイン</div>
-          <div class="tl-desc">お部屋に荷物を置き、防寒対策を整えて夜の街へ。</div>
+          <div class="tl-desc">お部屋に荷物を置き、必要に応じてフロント（23:00まで有人）で予備タオルを確保して夜の街へ。</div>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Brown+Suites+Hotel+Sinchon+Central+Seoul" target="_blank" rel="noopener">ホテルを地図で見る ↗</a>
         </div>
       </div>
@@ -738,9 +804,9 @@ body {
             <span class="tl-time">19:00</span>
             <span class="tl-place-tag">新村エリア (徒歩圏)</span>
           </div>
-          <div class="tl-title">初夜ディナー: 新村ローカル食堂で定食・チゲ</div>
-          <div class="tl-desc">タクシー移動なし! ホテル徒歩圏内のローカル食堂(ゴサミ、平壌堂食堂、タッカンマリなど)でおかず (パンチャン)が並ぶ温かい韓国定食・鍋を満喫。</div>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sinchon+Korean+Restaurant+Seoul" target="_blank" rel="noopener">新村の食堂エリアを見る ↗</a>
+          <div class="tl-title">初夜ディナー: 新村黄牛コプチャン / ソルロンタン・韓国定食</div>
+          <div class="tl-desc">ホテル徒歩圏内の老舗<strong>「新村黄牛コプチャン新村本店」</strong>（14:00〜翌1:30）や、24時間営業の<strong>「神仙ソルロンタン新村店」</strong>、各種韓国定食・チゲ店で初日の乾杯!（※「独立門ソルロンタン」は11:00〜19:30営業のためDay 2ブランチ向け）</div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sinchon+Hwangso+Gopchang+Seoul" target="_blank" rel="noopener">新村黄牛コプチャンを地図で見る ↗</a>
         </div>
       </div>
 
@@ -776,7 +842,7 @@ body {
     <div class="day-banner banner-day2">
       <div>
         <div class="day-banner-label">Day 2</div>
-        <div class="day-banner-title">12月31日(木) 【夫婦よもぎ蒸し＆エステ・明洞餃子・聖水洞 & カウントダウン】</div>
+        <div class="day-banner-title">12月31日(木) 【明洞・聖水洞散策 & 真味食堂 & カウントダウン】</div>
       </div>
       <div class="day-banner-icon">🛍</div>
     </div>
@@ -784,14 +850,29 @@ body {
     <div class="timeline">
       <div class="tl-item">
         <div class="tl-dot" style="border-color: var(--purple-primary);"></div>
-        <div class="tl-card highlight-purple">
+        <div class="tl-card highlight-blue">
           <div class="tl-top">
-            <span class="tl-time" style="color: var(--purple-primary);">午前 (10:00〜11:00目安)</span>
-            <span class="tl-place-tag">明洞エリア (男女利用可)</span>
+            <span class="tl-time" style="color: var(--purple-primary);">10:00 〜 12:00</span>
+            <div>
+              <span class="tl-badge">Visaコンシェルジュ予約確定</span>
+              <span class="tl-badge-jcb">JCB 40%OFF対象</span>
+            </div>
           </div>
-          <div class="tl-title">夫婦でよもぎ蒸し＆エステ・汗蒸幕リフレッシュ</div>
-          <div class="tl-desc">Hera（世宗ホテル側・明洞エリアなど男女可サロン）または明洞MUD・美素汗蒸幕・仁寺洞汗蒸幕等で施術。直接予約（10:00枠可否）とKlook枠を比較して確定。</div>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sejong+Hotel+Myeongdong+Seoul" target="_blank" rel="noopener">明洞（世宗ホテル周辺）を地図で見る ↗</a>
+          <div class="tl-title">夫婦スパ: HERA AESTHETIC（ヘラエステ）本店 ／ 娘さんたちは支度・ブランチ</div>
+          <div class="tl-desc">
+            <strong>予約名：</strong>NAGASAWA（大人2名様・夫婦同時施術／康弘・照美）<br>
+            <strong>コース：</strong>よもぎ蒸し＋小顔コルギ＋肩マッサージ＋足リンパマッサージ（120分）<br>
+            <strong>住所：</strong>3F, 37, Myeongdong 8ga-gil, Jung-gu, Seoul（TEL: +82-2-779-0505 / +82-2-779-8011）<br>
+            ※娘さんたちはホテルで支度後、新村の「独立門ソルロンタン（11:00開店）」または明洞で合流へ。
+          </div>
+          <div class="sub-note">
+            💳 <strong>JCB 40%OFF適用・決済手順（必須）：</strong><br>
+            ① <strong>JAL Club-Aカード（JCB）</strong>を必ず持参する。<br>
+            ② <strong>入店時（受付時）</strong>にJCBおトクサービスの韓国語クーポン画面とJCBカードを提示し、<strong>40%OFF（定価190,000W → 114,000W/人）</strong>の適用を確認。<br>
+            ③ 会計時に<strong>JAL Club-Aカード（JCB）</strong>で<strong>KRW（ウォン）建て</strong>決済（キャンセル連絡は2〜3日前まで）。
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=37+Myeongdong+8ga-gil+Jung-gu+Seoul" target="_blank" rel="noopener">HERAエステ本店を地図で見る ↗</a>
+          <a class="map-link" href="https://tabilover.jcb.jp/shop_info/A-00011183-01-2601" target="_blank" rel="noopener">JCB優待クーポンページ ↗</a>
         </div>
       </div>
 
@@ -799,12 +880,14 @@ body {
         <div class="tl-dot" style="border-color: var(--purple-primary);"></div>
         <div class="tl-card">
           <div class="tl-top">
-            <span class="tl-time" style="color: var(--purple-primary);">11:30〜12:30頃</span>
+            <span class="tl-time" style="color: var(--purple-primary);">12:00〜12:45頃</span>
             <span class="tl-place-tag">明洞 (Myeongdong)</span>
           </div>
-          <div class="tl-title">ランチ: 明洞餃子 本店</div>
-          <div class="tl-desc">カルグクスとマンドゥで温まる明洞定番ランチ。施術時間の調整に合わせて前後スライド。</div>
+          <div class="tl-title">明洞散策 & ランチ: 明洞餃子 本店</div>
+          <div class="tl-desc">エステ後に明洞で合流し、カルグクスとマンドゥで温まる明洞定番ランチ。合流前後に未麗さんピックアップの明洞スポットもチェック!</div>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Myeongdong+Gyoja+Main+Store+Seoul" target="_blank" rel="noopener">明洞餃子 本店を地図で見る ↗</a>
+          <br>
+          <a class="naver-link-btn" href="https://naver.me/xfbdeHnk" target="_blank" rel="noopener">📍 未麗おすすめの明洞リスト（NAVERマップ） ↗</a>
         </div>
       </div>
 
@@ -812,7 +895,7 @@ body {
         <div class="tl-dot" style="border-color: var(--purple-primary);"></div>
         <div class="tl-card highlight-purple">
           <div class="tl-top">
-            <span class="tl-time" style="color: var(--purple-primary);">12:30〜13:30頃</span>
+            <span class="tl-time" style="color: var(--purple-primary);">13:30頃</span>
             <span class="tl-place-tag">聖水洞 (Seongsu-dong)</span>
           </div>
           <div class="tl-title">聖水洞(ソンス) 散策 & トレンドショップ巡り</div>
@@ -879,7 +962,7 @@ body {
     <div class="day-banner banner-day3">
       <div>
         <div class="day-banner-label">Day 3</div>
-        <div class="day-banner-title">1月1日(金・元日) 【水原華城・ノースフェイス & 広蔵市場ユッケ店】</div>
+        <div class="day-banner-title">1月1日(金・元日) 【ソルロンタン朝ごはん・鍾路3街荷預け・水原華城 & 広蔵市場ユッケ店】</div>
       </div>
       <div class="day-banner-icon">🏯</div>
     </div>
@@ -887,14 +970,14 @@ body {
     <div class="timeline">
       <div class="tl-item">
         <div class="tl-dot" style="border-color: var(--teal-primary);"></div>
-        <div class="tl-card">
+        <div class="tl-card highlight-green">
           <div class="tl-top">
-            <span class="tl-time" style="color: var(--teal-primary);">09:30</span>
-            <span class="tl-place-tag">新村 → ソウル駅</span>
+            <span class="tl-time" style="color: var(--teal-primary);">08:15</span>
+            <span class="tl-place-tag">新村周辺</span>
           </div>
-          <div class="tl-title">新村チェックアウト → ソウル駅へ移動</div>
-          <div class="tl-desc">Uber大型車（大型タクシー）でスーツケース2個を積み込み、家族4人で快適にソウル駅へ移動。</div>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Seoul+Station" target="_blank" rel="noopener">ソウル駅を地図で見る ↗</a>
+          <div class="tl-title">元日の朝ごはん: ソルロンタン</div>
+          <div class="tl-desc">ホテル近くの朝営業店舗（神仙ソルロンタン 弘大・新村エリア等）で温かい牛骨スープとご飯をいただき、元日のスタート!</div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sinseon+Seolleongtang+Hongdae+Seoul" target="_blank" rel="noopener">神仙ソルロンタン周辺を地図で見る ↗</a>
         </div>
       </div>
 
@@ -902,11 +985,12 @@ body {
         <div class="tl-dot" style="border-color: var(--teal-primary);"></div>
         <div class="tl-card highlight-amber">
           <div class="tl-top">
-            <span class="tl-time" style="color: var(--teal-primary);">10:00</span>
-            <span class="tl-place-tag">ソウル駅拠点</span>
+            <span class="tl-time" style="color: var(--teal-primary);">09:30</span>
+            <span class="tl-place-tag">新村 → 鍾路3街（無料荷物預け）</span>
           </div>
-          <div class="tl-title">ソウル駅でスーツケース2個を一時預け入れ</div>
-          <div class="tl-desc">コインロッカーまたはT-Luggage/Radical Storage等の預かり所へ。</div>
+          <div class="tl-title">新村チェックアウト → タクシーで Hotel Venue G へ直行（無料荷物預け）</div>
+          <div class="tl-desc">Uber大型車（大型タクシー）でスーツケース2個＋布袋を積み込み、今夜の宿「Hotel Venue G Seoul」へ直行。チェックイン前の<strong>無料荷物預かり</strong>を利用（有料コインロッカー不要）。</div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hotel+Venue+G+Seoul" target="_blank" rel="noopener">Hotel Venue G Seoulを地図で見る ↗</a>
         </div>
       </div>
 
@@ -914,11 +998,11 @@ body {
         <div class="tl-dot" style="border-color: var(--teal-primary);"></div>
         <div class="tl-card">
           <div class="tl-top">
-            <span class="tl-time" style="color: var(--teal-primary);">10:30</span>
-            <span class="tl-place-tag">ソウル駅 → 水原駅</span>
+            <span class="tl-time" style="color: var(--teal-primary);">10:15</span>
+            <span class="tl-place-tag">鍾路3街 → ソウル駅 → 水原駅</span>
           </div>
-          <div class="tl-title">列車 (ITX-セマウル号等)で水原(スウォン)へ</div>
-          <div class="tl-desc">所要約30分。元日のため指定席または地下鉄1号線を活用。</div>
+          <div class="tl-title">地下鉄1号線でソウル駅へ → 列車 (ITX-セマウル号等)で水原(スウォン)へ</div>
+          <div class="tl-desc">身軽になって鍾路3街駅から地下鉄1号線でソウル駅へ移動し、ITX-セマウル号（所要約30分）または地下鉄1号線で水原へ。</div>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Suwon+Station" target="_blank" rel="noopener">水原駅を地図で見る ↗</a>
         </div>
       </div>
@@ -956,8 +1040,8 @@ body {
             <span class="tl-time" style="color: var(--teal-primary);">17:00</span>
             <span class="tl-place-tag">ソウル駅 → 鍾路3街</span>
           </div>
-          <div class="tl-title">荷物受取 → Hotel Venue G Seoul チェックイン</div>
-          <div class="tl-desc">スーツケース2個を回収し、鍾路3街のホテルヘチェックイン。</div>
+          <div class="tl-title">Hotel Venue G Seoul チェックイン</div>
+          <div class="tl-desc">地下鉄1号線で鍾路3街へ戻り、預けていた荷物を受け取ってチェックイン。</div>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hotel+Venue+G+Seoul" target="_blank" rel="noopener">Hotel Venue G Seoulを見る ↗</a>
         </div>
       </div>
@@ -970,7 +1054,7 @@ body {
             <span class="tl-place-tag">広蔵市場(店舗内)</span>
           </div>
           <div class="tl-title">広蔵市場: 店舗型専門店でユッケ & サンナクチ</div>
-          <div class="tl-desc">予約不要・屋台ではなく店舗構えの老舗(ユッケチャメチッやプチョンユッケ等)でテーブル席に座り、新鮮なユッケ&サンナクチ(タコ踊り食い)を堪能!</div>
+          <div class="tl-desc">予約不要・屋台ではなく店舗構えの老舗(ユッケチャメチッやプチョンユッケ等)でテーブル席に座り、新鮮なユッケ&サンナクチ(タコ踊り食い)を堪能! 屋台食べ歩きには手元現金を活用。</div>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Yukhoe+Chamejip+Gwangjang+Market" target="_blank" rel="noopener">ユッケチャメチッを地図で見る ↗</a>
         </div>
       </div>
@@ -1022,7 +1106,7 @@ body {
             <span class="tl-place-tag">移動 (ソウル → 雲西)</span>
           </div>
           <div class="tl-title">ホテルで荷物受取 → AREXで雲西(ウンソ)へ</div>
-          <div class="tl-desc">スーツケース2個を持ってAREX一般電車で空港直前の雲西駅へ快適・最速移動。</div>
+          <div class="tl-desc">スーツケース2個＋折りたたみ布袋を持ってAREX一般電車で空港直前の雲西駅へ快適・最速移動。</div>
         </div>
       </div>
 
@@ -1047,7 +1131,7 @@ body {
             <span class="tl-place-tag">お土産大爆買い</span>
           </div>
           <div class="tl-title">ロッテマート 永宗空都市店</div>
-          <div class="tl-desc">韓国のり、お菓子、ラーメン、調味料等をご家族全員で爆買い! WOWPASSやWiseカードを活用。</div>
+          <div class="tl-desc">韓国のり、お菓子、ラーメン、調味料等をご家族全員で爆買い! 楽天ブラックカードやWOWPASS・Wiseカードを活用。</div>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Lotte+Mart+Yeongjongdo+Unseo" target="_blank" rel="noopener">ロッテマートを見る ↗</a>
         </div>
       </div>
@@ -1059,8 +1143,8 @@ body {
             <span class="tl-time" style="color: var(--orange-primary);">19:30</span>
             <span class="tl-place-tag">雲西駅周辺</span>
           </div>
-          <div class="tl-title">ラストディナー & スーツケース最終パッキング</div>
-          <div class="tl-desc">サムギョプサル等で最後の夜に乾杯。購入品をスーツケース2個へ詰め込みパッキング完了。</div>
+          <div class="tl-title">ラストディナー & 最終パッキング（L×2＋折りたたみ布袋）</div>
+          <div class="tl-desc">サムギョプサル等で最後の夜に乾杯。お土産・衣類は<strong>折りたたみ布袋</strong>へまとめ、壊れ物・液体類はハードケースへ（布袋を預ける際はストラップを外す／内側に収納・23kg以内）。</div>
         </div>
       </div>
     </div>
@@ -1097,7 +1181,7 @@ body {
             <span class="tl-place-tag">仁川国際空港 T1</span>
           </div>
           <div class="tl-title">チェックイン & 手荷物預け・保安検査</div>
-          <div class="tl-desc">便名統合に伴い <strong>KE2195 (旧OZ152)</strong> 扱い。当日案内モニターでカウンターを確認のうえ手続き・スーツケース2個預け入れ。</div>
+          <div class="tl-desc">便名統合に伴い <strong>KE2195 (旧OZ152)</strong> 扱い。当日案内モニターでカウンターを確認のうえ手続き・スーツケース2個＋布袋を預け入れ。</div>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener">仁川空港を地図で見る ↗</a>
         </div>
       </div>
@@ -1133,8 +1217,8 @@ body {
             <span class="tl-time" style="color: var(--green-primary);">11:45~12:40</span>
             <span class="tl-place-tag">仙台空港(SDJ)</span>
           </div>
-          <div class="tl-title">仙台空港到着 → 入国・手荷物回収 → プリウス出庫</div>
-          <div class="tl-desc">スーツケース2個を受け取り税関通過。駐車場から自家用車を出庫。</div>
+          <div class="tl-title">仙台空港到着 → 入国・手荷物回収 → 50系プリウス出庫</div>
+          <div class="tl-desc">スーツケース2個＋布袋を受け取り税関通過。駐車場から50系プリウスを出庫（トランクにL×2、布袋は隙間・足元へ積載）。</div>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sendai+Airport" target="_blank" rel="noopener">仙台空港を地図で見る ↗</a>
         </div>
       </div>
@@ -1156,33 +1240,76 @@ body {
   <!-- MEMO & PREP TAB -->
   <section class="tab-panel" id="tab-memo">
     <div class="info-card">
-      <div class="card-title">持ち物・決済チェックリスト</div>
-      <div class="card-desc" style="margin-bottom: 12px;">スーツケース2個(親用1・娘用1)と手荷物の準備状況。</div>
+      <span class="card-tag tag-blue">💴 仁川空港ATM出金 190,000W 配分メモ</span>
+      <div class="card-title">現金・ICカード（計4枚）振り分け計画</div>
+      <div class="card-desc">ウリ銀行／新韓銀行ATMでWiseカードから<strong>190,000ウォン</strong>（必ずKRW選択）を出金後の内訳です。</div>
+      <table class="memo-table">
+        <tr>
+          <th>用途</th>
+          <th>金額目安</th>
+          <th>内訳・運用方法</th>
+        </tr>
+        <tr>
+          <td><strong>交通系（4枚）</strong><br>1人約15,000W</td>
+          <td><strong>約64,000W</strong></td>
+          <td>
+            ・既存T-money（残約1,800W）×2枚：各13,000〜15,000W<br>
+            ・WOWPASS交通枠（残0W）×1枚：15,000W<br>
+            ・新規T-money（購入約4,000W）×1枚：15,000W
+          </td>
+        </tr>
+        <tr>
+          <td><strong>WOWPASS決済枠</strong></td>
+          <td><strong>50,000W</strong></td>
+          <td>現地WOWPASS機械で現金チャージ（手数料無料／アプリ事前チャージ不要）。キオスク・クレカ予備枠。</td>
+        </tr>
+        <tr>
+          <td><strong>手元現金</strong></td>
+          <td><strong>約76,000W</strong></td>
+          <td>広蔵市場の屋台・露店・食べ歩き、追加チャージ用。</td>
+        </tr>
+      </table>
+      <div class="sub-note">
+        🗣️ <strong>コンビニチャージ一言メモ：</strong> レジでカードと現金を出し「<strong>ティモニ チュンジョン へジュセヨ</strong>（T-moneyチャージしてください）」と伝え、端末に1枚ずつ置く（現金のみ対応）。
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-title">持ち物・事前手続きチェックリスト</div>
+      <div class="card-desc" style="margin-bottom: 12px;"><strong>Lサイズスーツケース2個＋折りたたみ布袋</strong>と手荷物・事前登録の準備状況。</div>
 
       <div class="checklist-group">
+        <label class="check-item">
+          <input type="checkbox">
+          <span class="check-item-text"><strong>韓国 電子入国申告書（e-Arrival Card）の事前登録</strong> (入国72時間前から・家族4名分)</span>
+        </label>
         <label class="check-item">
           <input type="checkbox">
           <span class="check-item-text"><strong>パスポート (4名分)</strong> (有効期限確認)</span>
         </label>
         <label class="check-item">
           <input type="checkbox">
-          <span class="check-item-text"><strong>プライオリティパスカード &amp; 楽天ブラックカード</strong> (Day 5家族4人仁川ラウンジ朝食用:3名無料+1名有償)</span>
+          <span class="check-item-text"><strong>JAL Club-Aカード（JCB）</strong> (<strong>12/31 10:00 HERAエステ本店 40%OFF決済用</strong>・入店時クーポン提示→JCBでKRW決済)</span>
         </label>
         <label class="check-item">
           <input type="checkbox">
-          <span class="check-item-text"><strong>交通系・決済カード (合計4枚)</strong>: T-money 2枚 + WOWPASS 1枚 + <strong>空港追加 T-money 1枚</strong></span>
+          <span class="check-item-text"><strong>プライオリティパスカード &amp; 楽天ブラックカード</strong> (メイン決済＋同居家族3名の保険自動付帯＋Day 5仁川ラウンジ朝食用)</span>
         </label>
         <label class="check-item">
           <input type="checkbox">
-          <span class="check-item-text"><strong>メイン決済 (Wiseカード)</strong> (ショッピング・ホテル・ロッテマート用)</span>
+          <span class="check-item-text"><strong>セゾンゴールド・アメックス（未麗さん本人名義）</strong> (12/30 仁川空港でAREX 1回用切符を決済し利用付帯保険を有効化)</span>
         </label>
         <label class="check-item">
           <input type="checkbox">
-          <span class="check-item-text"><strong>予備クレジットカード</strong> (JALカード / 楽天カード等)</span>
+          <span class="check-item-text"><strong>交通系・決済カード (合計4枚)</strong>: 既存T-money 2枚(残約1,800W) + WOWPASS 1枚(残0W) + <strong>空港追加 T-money 1枚</strong></span>
         </label>
         <label class="check-item">
           <input type="checkbox">
-          <span class="check-item-text"><strong>現金(韓国ウォン)</strong> (広蔵市場の店舗・T-money現金チャージ用)</span>
+          <span class="check-item-text"><strong>Wiseデビットカード ＆ 現金(19万ウォン)</strong> (仁川空港のウリ銀行/新韓銀行ATMでKRW出金用)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <span class="check-item-text"><strong>大容量折りたたみ布袋（ファスナー付き）</strong> (50系プリウス積載対応・帰りのお土産用／預け入れ時はストラップ収納・23kg以内)</span>
         </label>
         <label class="check-item">
           <input type="checkbox">
@@ -1206,8 +1333,8 @@ body {
     <div class="info-card">
       <div class="card-title">現地必須アプリ</div>
       <div class="card-desc">
-        • <strong>NAVER Map</strong>: 韓国での徒歩・電車ナビゲーションに必須。<br>
-        • <strong>Uber</strong>: 韓国でも使える配車アプリ (4人+荷物移動に便利)。<br>
+        • <strong>NAVER Map</strong>: 韓国での徒歩・電車ナビゲーションに必須（Googleサブアカウントでログイン済）。<br>
+        • <strong>Uber</strong>: 韓国でも使える配車アプリ (4人+L×2+布袋移動は大型車指定)。<br>
         • <strong>Papago / Google翻訳</strong>: メニュー等の写真リアルタイム翻訳。
       </div>
     </div>
@@ -1218,8 +1345,8 @@ body {
     </div>
 
     <div class="advice-box">
-      <strong>4人移動のコツ&アドバイス:</strong><br>
-      ソウル市内での短距離~中距離移動は、寒さを避けるためにも<strong>「Uber配車タクシー」</strong>が非常に快適です。4人で乗れば地下鉄料金と大差なく目的地へ直行できます。
+      <strong>荷物・4人移動のコツ&アドバイス:</strong><br>
+      Mサイズスーツケース追加（計3個）は<strong>50系プリウス（4人乗車）</strong>の荷室および韓国大型タクシーで厳しいため、<strong>L×2＋折りたたみ布袋</strong>で運用します。ソウル市内の短距離~中距離移動は、寒さを避けるためにも<strong>「Uber配車タクシー」</strong>が非常に快適です。
     </div>
 
     <div class="emergency-box">
